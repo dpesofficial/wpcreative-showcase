@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Creative — WordPress Agency for Marketing Teams</title>
+  <meta name="description" content="WP Creative is Australia's leading WordPress agency for marketing teams. 1,200+ projects, 12+ years, Marketechs™ who blend technical precision with marketing vision." />
+  <meta name="keywords" content="WordPress agency Australia, WordPress development, marketing website, UX UI design, WooCommerce, website performance" />
+  <meta property="og:title" content="WP Creative — WordPress Agency for Marketing Teams" />
+  <meta property="og:description" content="We help marketing teams move faster, execute better, and turn their website into a real growth engine." />
+  <meta property="og:url" content="https://www.wpcreative.com.au/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://www.wpcreative.com.au/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:  #F7991C;
+      --green:   #51B048;
+      --yellow:  #FDDB00;
+      --blue:    #1AA8F5;
+      --navy:    #0d1b2a;
+      --bg:      #ffffff;
+      --bg-alt:  #f4f7fb;
+      --text:    #0d1b2a;
+      --muted:   #6b7c8e;
+      --border:  rgba(13,27,42,0.08);
+      --card-bg: #ffffff;
+      --shadow:  0 4px 24px rgba(13,27,42,0.08);
+      --shadow-lg: 0 12px 48px rgba(13,27,42,0.12);
+      --font-head: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: hidden; cursor: none; }
+
+    /* ── CURSOR ── */
+    #cursor { width: 10px; height: 10px; background: var(--orange); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; mix-blend-mode: multiply; transition: transform 0.1s; }
+    #cursor-ring { width: 36px; height: 36px; border: 1.5px solid var(--orange); border-radius: 50%; position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; opacity: 0.6; transition: transform 0.14s ease, width 0.3s, height 0.3s, border-color 0.3s; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 5%; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9,16,46,0.96); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: padding 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled { padding: 12px 5%; box-shadow: 0 4px 24px rgba(9,16,46,0.4); }
+    .nav-logo img { height: 34px; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.6); font-size: 0.875rem; font-family: var(--font-head); font-weight: 500; text-decoration: none; letter-spacing: 0.02em; transition: color 0.25s; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { background: var(--orange); color: #fff; border: none; padding: 10px 22px; border-radius: 50px; font-family: var(--font-head); font-weight: 600; font-size: 0.85rem; cursor: none; text-decoration: none; transition: transform 0.2s, box-shadow 0.3s; box-shadow: 0 4px 16px rgba(247,153,28,0.35); }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(247,153,28,0.5); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; background: none; border: none; }
+    .nav-hamburger span { width: 24px; height: 2px; background: rgba(255,255,255,0.7); border-radius: 2px; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(160deg, #ffffff 0%, #f0f6ff 40%, #fff8ee 100%);
+    }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* Noise texture overlay */
+    #hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: 0.5;
+    }
+
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 100px 20px 160px; max-width: 860px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(247,153,28,0.08); border: 1px solid rgba(247,153,28,0.25);
+      border-radius: 50px; padding: 7px 18px; font-size: 0.78rem;
+      font-family: var(--font-head); color: var(--orange); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-badge-dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; animation: pulse-dot 2s ease infinite; }
+
+    .hero-title {
+      font-family: var(--font-head); font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.025em;
+      color: var(--navy); margin-bottom: 24px;
+    }
+    .hero-title .grad {
+      background: linear-gradient(120deg, var(--orange) 0%, #e5800d 40%, var(--green) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .hero-sub { font-size: clamp(1rem, 1.8vw, 1.2rem); color: var(--muted); line-height: 1.75; max-width: 560px; margin: 0 auto 40px; }
+
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--orange); color: #fff; border: none; padding: 15px 34px; border-radius: 50px; font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; cursor: none; text-decoration: none; box-shadow: 0 6px 24px rgba(247,153,28,0.4); transition: transform 0.2s, box-shadow 0.3s; display: inline-block; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(247,153,28,0.55); }
+    .btn-ghost { background: transparent; color: var(--navy); border: 1.5px solid var(--border); padding: 14px 32px; border-radius: 50px; font-family: var(--font-head); font-weight: 500; font-size: 0.95rem; cursor: none; text-decoration: none; transition: border-color 0.3s, color 0.3s; display: inline-block; }
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+    .btn-green { background: var(--green); color: #fff; border: none; padding: 15px 34px; border-radius: 50px; font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; cursor: none; text-decoration: none; box-shadow: 0 6px 24px rgba(81,176,72,0.35); transition: transform 0.2s, box-shadow 0.3s; display: inline-block; }
+    .btn-green:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(81,176,72,0.5); }
+
+    /* Stats bar */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      display: flex; background: var(--bg); border-top: 1px solid var(--border);
+    }
+    .stat-item { flex: 1; padding: 22px 16px; text-align: center; border-right: 1px solid var(--border); position: relative; overflow: hidden; }
+    .stat-item:last-child { border-right: none; }
+    .stat-item::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .stat-item:nth-child(1)::before { background: var(--orange); }
+    .stat-item:nth-child(2)::before { background: var(--green); }
+    .stat-item:nth-child(3)::before { background: var(--blue); }
+    .stat-num { font-family: var(--font-head); font-size: 2rem; font-weight: 700; color: var(--navy); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* scroll hint */
+    .scroll-hint { position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.4; animation: bounce 2.2s ease-in-out infinite; }
+    .scroll-hint span { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; font-family: var(--font-head); }
+    .scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, var(--orange), transparent); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 120px 5%; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-head); font-weight: 600; margin-bottom: 14px; }
+    .section-title { font-family: var(--font-head); font-size: clamp(1.9rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 18px; color: var(--navy); }
+    .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 520px; }
+    .section-head { max-width: 1200px; margin: 0 auto 64px; }
+
+    /* ── POSITIONING (section 2 — heavy) ── */
+    #positioning {
+      background: var(--navy); overflow: hidden; position: relative;
+    }
+    #pos-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+
+    #positioning .section-label { color: var(--orange); }
+    #positioning .section-title { color: #fff; }
+    #positioning .section-sub { color: rgba(255,255,255,0.55); }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(252px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .feature-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px; padding: 34px 28px;
+      backdrop-filter: blur(20px); position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .feature-card:hover { border-color: rgba(247,153,28,0.5); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .feature-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.3s; }
+    .feature-card:nth-child(1)::after { background: var(--orange); }
+    .feature-card:nth-child(2)::after { background: var(--green); }
+    .feature-card:nth-child(3)::after { background: var(--yellow); }
+    .feature-card:nth-child(4)::after { background: var(--blue); }
+    .feature-card:hover::after { opacity: 1; }
+
+    .feature-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 18px; }
+    .feature-card:nth-child(1) .feature-icon { background: rgba(247,153,28,0.15); }
+    .feature-card:nth-child(2) .feature-icon { background: rgba(81,176,72,0.15); }
+    .feature-card:nth-child(3) .feature-icon { background: rgba(253,219,0,0.12); }
+    .feature-card:nth-child(4) .feature-icon { background: rgba(26,168,245,0.15); }
+
+    .feature-name { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; color: #fff; }
+    .feature-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* ── RESULTS ── */
+    #results { background: var(--bg-alt); }
+    #results .section-label { color: var(--green); }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .result-card {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px;
+      padding: 32px; position: relative; overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s;
+      cursor: none;
+    }
+    .result-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .result-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .result-card:nth-child(1)::before { background: var(--orange); }
+    .result-card:nth-child(2)::before { background: var(--green); }
+    .result-card:nth-child(3)::before { background: var(--blue); }
+    .result-card:nth-child(4)::before { background: var(--yellow); }
+    .result-card:nth-child(5)::before { background: var(--orange); }
+    .result-card:nth-child(6)::before { background: var(--green); }
+    .result-industry { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-family: var(--font-head); margin-bottom: 8px; }
+    .result-client { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; color: var(--navy); }
+    .result-metric { font-family: var(--font-head); font-size: 2.8rem; font-weight: 700; color: var(--orange); line-height: 1; }
+    .result-card:nth-child(2) .result-metric { color: var(--green); }
+    .result-card:nth-child(3) .result-metric { color: var(--blue); }
+    .result-card:nth-child(4) .result-metric { color: var(--navy); }
+    .result-card:nth-child(5) .result-metric { color: var(--orange); }
+    .result-card:nth-child(6) .result-metric { color: var(--green); }
+    .result-desc { font-size: 0.83rem; color: var(--muted); margin-top: 6px; }
+    .result-progress { margin-top: 20px; height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .result-progress-fill { height: 100%; border-radius: 4px; width: 0; transition: width 1.4s cubic-bezier(0.4,0,0.2,1); }
+    .result-card:nth-child(1) .result-progress-fill { background: var(--orange); }
+    .result-card:nth-child(2) .result-progress-fill { background: var(--green); }
+    .result-card:nth-child(3) .result-progress-fill { background: var(--blue); }
+    .result-card:nth-child(4) .result-progress-fill { background: var(--navy); }
+    .result-card:nth-child(5) .result-progress-fill { background: var(--orange); }
+    .result-card:nth-child(6) .result-progress-fill { background: var(--green); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--bg); }
+    #services .section-label { color: var(--blue); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .service-card {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 24px; padding: 38px 32px; position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      transform-style: preserve-3d;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .service-card.featured { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange), var(--shadow-lg); }
+    .service-card.featured::after { content: 'Most Popular'; position: absolute; top: 18px; right: 18px; background: var(--orange); color: #fff; font-size: 0.68rem; font-family: var(--font-head); font-weight: 700; padding: 4px 12px; border-radius: 50px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .service-tier { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-family: var(--font-head); margin-bottom: 12px; }
+    .service-card:nth-child(1) .service-tier { color: var(--muted); }
+    .service-card:nth-child(2) .service-tier { color: var(--orange); }
+    .service-card:nth-child(3) .service-tier { color: var(--blue); }
+    .service-name { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .service-price { font-family: var(--font-head); font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .service-price strong { font-size: 1.7rem; color: var(--navy); font-weight: 700; }
+    .service-features { list-style: none; margin-bottom: 28px; }
+    .service-features li { padding: 7px 0; font-size: 0.875rem; color: var(--muted); display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.04); }
+    .service-features li::before { content: '✓'; font-weight: 700; font-size: 0.75rem; margin-top: 2px; flex-shrink: 0; }
+    .service-card:nth-child(1) .service-features li::before { color: var(--muted); }
+    .service-card:nth-child(2) .service-features li::before { color: var(--orange); }
+    .service-card:nth-child(3) .service-features li::before { color: var(--blue); }
+    .service-cta { display: block; text-align: center; text-decoration: none; padding: 13px 24px; border-radius: 50px; font-family: var(--font-head); font-weight: 600; font-size: 0.88rem; transition: transform 0.2s, box-shadow 0.3s; }
+    .service-card:nth-child(2) .service-cta { background: var(--orange); color: #fff; box-shadow: 0 4px 16px rgba(247,153,28,0.35); }
+    .service-card:not(.featured) .service-cta { border: 1.5px solid var(--border); color: var(--navy); }
+    .service-card:not(.featured) .service-cta:hover { border-color: var(--orange); color: var(--orange); }
+    .service-cta:hover { transform: translateY(-2px); }
+
+    /* ── CLIENTS ── */
+    #clients { background: var(--bg-alt); overflow: hidden; }
+    #clients .section-label { color: var(--orange); }
+    .marquee-wrap { overflow: hidden; margin-bottom: 64px; position: relative; }
+    .marquee-wrap::before, .marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 120px; z-index: 2; }
+    .marquee-wrap::before { left: 0; background: linear-gradient(to right, var(--bg-alt), transparent); }
+    .marquee-wrap::after { right: 0; background: linear-gradient(to left, var(--bg-alt), transparent); }
+    .marquee-track { display: flex; gap: 56px; align-items: center; animation: marquee 28s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-logo { height: 26px; opacity: 0.3; filter: grayscale(1); transition: opacity 0.3s, filter 0.3s; flex-shrink: 0; }
+    .marquee-logo:hover { opacity: 0.8; filter: grayscale(0); }
+    .marquee-logo-text { font-family: var(--font-head); font-size: 0.88rem; font-weight: 600; color: var(--muted); white-space: nowrap; letter-spacing: 0.04em; transition: color 0.3s; opacity: 0.7; }
+    .marquee-logo-text:hover { color: var(--navy); opacity: 1; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .testimonial-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 30px; transition: transform 0.3s, box-shadow 0.3s; position: relative; overflow: hidden; }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .testimonial-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .testimonial-card:nth-child(1)::before { background: var(--orange); }
+    .testimonial-card:nth-child(2)::before { background: var(--green); }
+    .testimonial-card:nth-child(3)::before { background: var(--blue); }
+    .stars { font-size: 0.8rem; margin-bottom: 12px; color: var(--yellow); filter: drop-shadow(0 0 3px rgba(253,219,0,0.5)); }
+    .testimonial-text { font-size: 0.92rem; color: var(--muted); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 0.85rem; color: #fff; }
+    .testimonial-card:nth-child(1) .testimonial-avatar { background: var(--orange); }
+    .testimonial-card:nth-child(2) .testimonial-avatar { background: var(--green); }
+    .testimonial-card:nth-child(3) .testimonial-avatar { background: var(--blue); }
+    .testimonial-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+    .testimonial-role { font-size: 0.76rem; color: var(--muted); }
+
+    /* ── TEAM ── */
+    #team { background: var(--bg); }
+    #team .section-label { color: var(--green); }
+    .team-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1060px; margin: 0 auto; }
+    .team-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 28px; padding: 40px 36px; position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      transform-style: preserve-3d;
+    }
+    .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .team-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .team-card:nth-child(1)::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+    .team-card:nth-child(2)::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+    .team-avatar-wrap { position: relative; width: 88px; height: 88px; margin-bottom: 20px; }
+    .team-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; }
+    .team-card:nth-child(1) .team-avatar { border-color: var(--orange); }
+    .team-card:nth-child(2) .team-avatar { border-color: var(--green); }
+    .avatar-fallback { width: 88px; height: 88px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: #fff; }
+    .team-card:nth-child(1) .avatar-fallback { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
+    .team-card:nth-child(2) .avatar-fallback { background: linear-gradient(135deg, var(--green), var(--blue)); }
+    .team-role { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; font-family: var(--font-head); font-weight: 600; margin-bottom: 6px; }
+    .team-card:nth-child(1) .team-role { color: var(--orange); }
+    .team-card:nth-child(2) .team-role { color: var(--green); }
+    .team-name { font-family: var(--font-head); font-size: 1.7rem; font-weight: 700; margin-bottom: 14px; color: var(--navy); }
+    .team-bio { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 22px; }
+    .team-quote { font-size: 0.88rem; color: var(--navy); font-style: italic; padding: 14px 18px; border-radius: 0 12px 12px 0; border-left: 3px solid; }
+    .team-card:nth-child(1) .team-quote { border-left-color: var(--orange); background: rgba(247,153,28,0.06); }
+    .team-card:nth-child(2) .team-quote { border-left-color: var(--green); background: rgba(81,176,72,0.06); }
+
+    /* spinning ring */
+    .team-avatar-ring {
+      position: absolute; inset: -5px; border-radius: 50%;
+      border: 2px dashed transparent; animation: spin 10s linear infinite;
+    }
+    .team-card:nth-child(1) .team-avatar-ring { border-color: rgba(247,153,28,0.4); }
+    .team-card:nth-child(2) .team-avatar-ring { border-color: rgba(81,176,72,0.4); animation-direction: reverse; }
+
+    /* ── INDUSTRIES ── */
+    #industries { background: var(--bg-alt); text-align: center; }
+    #industries .section-label { color: var(--blue); }
+    .industry-cloud { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 880px; margin: 0 auto; }
+    .industry-tag {
+      background: var(--card-bg); border: 1.5px solid var(--border);
+      border-radius: 50px; padding: 9px 20px;
+      font-family: var(--font-head); font-size: 0.875rem;
+      color: var(--muted); transition: all 0.3s; cursor: none;
+    }
+    .industry-tag:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .industry-tag:nth-child(3n+1):hover { border-color: var(--orange); color: var(--orange); background: rgba(247,153,28,0.05); }
+    .industry-tag:nth-child(3n+2):hover { border-color: var(--green); color: var(--green); background: rgba(81,176,72,0.05); }
+    .industry-tag:nth-child(3n):hover { border-color: var(--blue); color: var(--blue); background: rgba(26,168,245,0.05); }
+
+    /* ── CTA ── */
+    #cta { background: var(--navy); text-align: center; position: relative; overflow: hidden; }
+    .cta-bg { position: absolute; inset: 0; opacity: 0.08; background: radial-gradient(ellipse at 30% 50%, var(--orange) 0%, transparent 55%), radial-gradient(ellipse at 70% 50%, var(--blue) 0%, transparent 55%); pointer-events: none; }
+    .cta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    #cta .section-label { color: var(--orange); }
+    #cta .section-title { color: #fff; }
+    .cta-sub { font-size: 1.05rem; color: rgba(255,255,255,0.55); margin-bottom: 40px; line-height: 1.75; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 48px 5% 32px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo img { height: 28px; filter: brightness(0) invert(1); }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── KEYFRAMES ── */
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.6)} }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes float-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .team-inner { grid-template-columns: 1fr; }
+      section { padding: 80px 5%; }
+      .hero-stats { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { position: relative; margin-top: 40px; }
+      .scroll-hint { display: none; }
+    }
+
+    /* Mobile nav */
+    #mobile-nav { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+    #mobile-nav.open { display: flex; }
+    #mobile-nav a { font-family: var(--font-head); font-size: 1.5rem; font-weight: 600; color: var(--navy); text-decoration: none; transition: color 0.3s; }
+    #mobile-nav a:hover { color: var(--orange); }
+    #mobile-nav-close { position: absolute; top: 22px; right: 5%; background: none; border: none; color: var(--navy); font-size: 1.6rem; cursor: none; }
+
+    /* AOS */
+    [data-aos] { will-change: transform, opacity; }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Mobile Nav -->
+<div id="mobile-nav">
+  <button id="mobile-nav-close">✕</button>
+  <a href="#positioning">What We Do</a>
+  <a href="#results">Results</a>
+  <a href="#services">Services</a>
+  <a href="#clients">Clients</a>
+  <a href="#team">Team</a>
+  <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <a href="#hero"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#positioning">What We Do</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <a class="nav-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-down" data-aos-duration="700">
+      <span class="hero-badge-dot"></span>
+      Marketechs™ — WordPress Agency Australia
+    </div>
+    <h1 class="hero-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="80">
+      WordPress Agency for<br /><span class="grad">Marketing Teams</span>
+    </h1>
+    <p class="hero-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="180">
+      We help marketing teams move faster, execute better, and turn their website into a real growth engine.
+    </p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-duration="800" data-aos-delay="280">
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Session</a>
+      <a href="#results" class="btn-ghost">View Our Results</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-stats" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">
+    <div class="stat-item">
+      <div class="stat-num" data-count="1200">0</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="12">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-count="100">0</div>
+      <div class="stat-label">5-Star Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONING (heavy section 2) -->
+<section id="positioning">
+  <canvas id="pos-canvas"></canvas>
+  <div class="section-head container" style="position:relative;z-index:2;" data-aos="fade-up">
+    <p class="section-label">Why WP Creative</p>
+    <h2 class="section-title">Built Different.<br />Wired for Growth.</h2>
+    <p class="section-sub">Most developers lack marketing expertise. Most marketing agencies can't execute. We're the bridge.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-aos="fade-up" data-aos-delay="0">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-name">Marketechs™</div>
+      <div class="feature-desc">Not just developers, not just marketers. A rare blend of technical precision and commercial marketing vision.</div>
+    </div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-aos="fade-up" data-aos-delay="90">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-name">No Account Managers</div>
+      <div class="feature-desc">Direct access to senior developers. No briefing chains. Emergencies resolved within minutes, not days.</div>
+    </div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-aos="fade-up" data-aos-delay="180">
+      <div class="feature-icon">🚀</div>
+      <div class="feature-name">GrowthStack™ Framework</div>
+      <div class="feature-desc">We optimise before we rebuild. Our framework turns existing sites into growth engines without costly rebuilds.</div>
+    </div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-aos="fade-up" data-aos-delay="270">
+      <div class="feature-icon">🏠</div>
+      <div class="feature-name">100% In-House Team</div>
+      <div class="feature-desc">Every developer, designer, and strategist is in-house. No outsourcing, no freelancers, no surprise handoffs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-head container" data-aos="fade-up">
+    <p class="section-label">Case Studies</p>
+    <h2 class="section-title">Results That Move the Needle</h2>
+    <p class="section-sub">Real outcomes for real businesses. Every number is a story of growth we built together.</p>
+  </div>
+  <div class="results-grid container">
+    <div class="result-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="result-industry">B2B / HR Tech</div>
+      <div class="result-client">Flare HR</div>
+      <div class="result-metric">+108%</div>
+      <div class="result-desc">Traffic increase in 15 months · 50+ landing pages</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="78"></div></div>
+    </div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="70">
+      <div class="result-industry">Finance</div>
+      <div class="result-client">Ironfish</div>
+      <div class="result-metric">+100%</div>
+      <div class="result-desc">Traffic growth in just 6 months</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="72"></div></div>
+    </div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="140">
+      <div class="result-industry">Retail / Furniture</div>
+      <div class="result-client">Crown Furniture</div>
+      <div class="result-metric">+145%</div>
+      <div class="result-desc">User engagement increase</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="88"></div></div>
+    </div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="result-industry">Retail / eCommerce</div>
+      <div class="result-client">Gregory Jewellers</div>
+      <div class="result-metric">+144%</div>
+      <div class="result-desc">Mobile website speed increase</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="87"></div></div>
+    </div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="70">
+      <div class="result-industry">Manufacturing / Retail</div>
+      <div class="result-client">Tile Factory Outlet</div>
+      <div class="result-metric">+75%</div>
+      <div class="result-desc">Quote requests · +29% organic traffic</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="58"></div></div>
+    </div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="140">
+      <div class="result-industry">Non-profit / Publishing</div>
+      <div class="result-client">Vision of Humanity</div>
+      <div class="result-metric">1.7M</div>
+      <div class="result-desc">Annual visitors · 50k ranked keywords</div>
+      <div class="result-progress"><div class="result-progress-fill" data-width="95"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head container" data-aos="fade-up">
+    <p class="section-label">Services & Pricing</p>
+    <h2 class="section-title">Choose Your Growth Plan</h2>
+    <p class="section-sub">From one-off builds to fully managed growth partnerships — designed for marketing teams that want to move fast.</p>
+  </div>
+  <div class="services-grid container">
+    <div class="service-card" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="0">
+      <div class="service-tier">One-off Build</div>
+      <div class="service-name">Custom Website</div>
+      <div class="service-price">From <strong>$15,000</strong></div>
+      <ul class="service-features">
+        <li>Discovery workshop + strategy</li>
+        <li>Conversion-focused UX/UI design</li>
+        <li>WordPress development</li>
+        <li>Third-party integrations</li>
+        <li>SEO foundations + analytics</li>
+        <li>CMS training + handover</li>
+      </ul>
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Get a Quote</a>
+    </div>
+    <div class="service-card featured" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-tier">Recurring · Monthly</div>
+      <div class="service-name">Performance Plan</div>
+      <div class="service-price"><strong>$5,500</strong> / month</div>
+      <ul class="service-features">
+        <li>Dedicated delivery team</li>
+        <li>Sprint-based execution</li>
+        <li>Core Web Vitals optimisation</li>
+        <li>CRO + behaviour analysis</li>
+        <li>Landing page optimisation</li>
+        <li>Technical SEO</li>
+      </ul>
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Book a Strategy Call</a>
+    </div>
+    <div class="service-card" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-tier">Enterprise · Monthly</div>
+      <div class="service-name">Enterprise Plan</div>
+      <div class="service-price"><strong>$9,900</strong> / month</div>
+      <ul class="service-features">
+        <li>Enterprise-grade resources</li>
+        <li>Weekly progress reviews</li>
+        <li>Quarterly business reviews</li>
+        <li>Advanced UX/UI execution</li>
+        <li>ERP/CRM integrations</li>
+        <li>Direct developer access</li>
+      </ul>
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Talk to Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="section-head container" data-aos="fade-up" style="text-align:center;">
+    <p class="section-label">Trusted By</p>
+    <h2 class="section-title">Brands That Trust Our Work</h2>
+  </div>
+  <div class="marquee-wrap" data-aos="fade-up">
+    <div class="marquee-track">
+      <span class="marquee-logo-text">University of Oxford</span>
+      <span class="marquee-logo-text">Deloitte Digital</span>
+      <span class="marquee-logo-text">Transport for NSW</span>
+      <span class="marquee-logo-text">UTS</span>
+      <span class="marquee-logo-text">UNSW</span>
+      <img class="marquee-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" />
+      <span class="marquee-logo-text">nib Eyecare</span>
+      <span class="marquee-logo-text">Bonds</span>
+      <span class="marquee-logo-text">Flare HR</span>
+      <span class="marquee-logo-text">Crown Furniture</span>
+      <span class="marquee-logo-text">Gregory Jewellers</span>
+      <!-- duplicate -->
+      <span class="marquee-logo-text">University of Oxford</span>
+      <span class="marquee-logo-text">Deloitte Digital</span>
+      <span class="marquee-logo-text">Transport for NSW</span>
+      <span class="marquee-logo-text">UTS</span>
+      <span class="marquee-logo-text">UNSW</span>
+      <img class="marquee-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" />
+      <span class="marquee-logo-text">nib Eyecare</span>
+      <span class="marquee-logo-text">Bonds</span>
+      <span class="marquee-logo-text">Flare HR</span>
+      <span class="marquee-logo-text">Crown Furniture</span>
+      <span class="marquee-logo-text">Gregory Jewellers</span>
+    </div>
+  </div>
+  <div class="testimonials-grid container">
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="0">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Hands down the best development agency we've worked with. Their team understands both the technical and marketing side like no one else."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">SR</div>
+        <div><div class="testimonial-name">Scott Roberts</div><div class="testimonial-role">Studio Helm</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="100">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Excellent project managers with the skills to resolve issues efficiently. They feel like an extension of our own team — responsive and proactive."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MM</div>
+        <div><div class="testimonial-name">Minsha Mueen</div><div class="testimonial-role">Flare HR</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="200">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Very cost effective with strong delivery capability. WP Creative consistently delivers quality work on time and within budget."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PW</div>
+        <div><div class="testimonial-name">Pete Williams</div><div class="testimonial-role">Deloitte Digital</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-head container" data-aos="fade-up" style="text-align:center; margin-bottom:56px;">
+    <p class="section-label">The Founders</p>
+    <h2 class="section-title">The Minds Behind the Work</h2>
+    <p class="section-sub" style="margin:0 auto;">WP Creative was built to close the gap between marketing ambition and technical execution.</p>
+  </div>
+  <div class="team-inner">
+    <div class="team-card" data-tilt data-tilt-max="4" data-aos="fade-right">
+      <div class="team-avatar-wrap">
+        <img class="team-avatar" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Nirmal-Gyanwali.jpg" alt="Nirmal Gyanwali — Founder & CEO" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="avatar-fallback" style="display:none;">NG</div>
+        <div class="team-avatar-ring"></div>
+      </div>
+      <div class="team-role">Founder & CEO</div>
+      <div class="team-name">Nirmal Gyanwali</div>
+      <p class="team-bio">16+ years turning websites into revenue machines. Nirmal built WP Creative from a one-man consultancy into Australia's most commercially-minded WordPress agency. He drives strategy, vision, and technical direction.</p>
+      <blockquote class="team-quote">"Your website should be your best marketing asset, not a growth bottleneck."</blockquote>
+    </div>
+    <div class="team-card" data-tilt data-tilt-max="4" data-aos="fade-left">
+      <div class="team-avatar-wrap">
+        <img class="team-avatar" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Saba-Kafley.jpg" alt="Saba Kafley — Co-founder & Account Director" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="avatar-fallback" style="display:none;">SK</div>
+        <div class="team-avatar-ring"></div>
+      </div>
+      <div class="team-role">Co-founder & Account Director</div>
+      <div class="team-name">Saba Kafley</div>
+      <p class="team-bio">Nearly a decade in UX/UI and client delivery. Saba is the reason clients stay. Her meticulous attention to detail and relentless focus on client success shape every project WP Creative delivers.</p>
+      <blockquote class="team-quote">"Great delivery isn't just about shipping — it's about understanding what success looks like for each client."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="section-head container" data-aos="fade-up">
+    <p class="section-label">Industries</p>
+    <h2 class="section-title">We Work Across Every Sector</h2>
+  </div>
+  <div class="industry-cloud" data-aos="fade-up" data-aos-delay="100">
+    <span class="industry-tag">Healthcare</span>
+    <span class="industry-tag">Finance</span>
+    <span class="industry-tag">Legal</span>
+    <span class="industry-tag">Education</span>
+    <span class="industry-tag">Retail & eCommerce</span>
+    <span class="industry-tag">Non-profit</span>
+    <span class="industry-tag">Travel</span>
+    <span class="industry-tag">Media & Publishing</span>
+    <span class="industry-tag">Manufacturing</span>
+    <span class="industry-tag">HR & B2B SaaS</span>
+    <span class="industry-tag">Hospitality</span>
+    <span class="industry-tag">Government</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <p class="section-label" data-aos="fade-up">Ready to Grow?</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="80">Let's Turn Your Website Into a Growth Engine</h2>
+    <p class="cta-sub" data-aos="fade-up" data-aos-delay="160">Book a free strategy session. No pitch decks. No fluff. Just a direct conversation about what's holding your website back — and what to do about it.</p>
+    <div class="cta-actions" data-aos="fade-up" data-aos-delay="240">
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Session</a>
+      <a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener" class="btn-green">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></div>
+    <div class="footer-copy">© 2025 WP Creative Pty Ltd. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="https://www.wpcreative.com.au/privacy-policy/" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Contact</a>
+      <a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+  cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  ring.style.transform   = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animCursor);
+})();
+
+/* ── NAV ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobile-nav').classList.add('open'));
+document.getElementById('mobile-nav-close').addEventListener('click', () => document.getElementById('mobile-nav').classList.remove('open'));
+document.querySelectorAll('#mobile-nav a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-nav').classList.remove('open')));
+
+/* ═══════════════════════════════════════
+   HERO: THREE.JS LOGO-PARTICLE ANIMATION
+   4 groups mirroring WPC logo mark shapes:
+   Orange slash / · Green rect+circle ▮ · Yellow slash \ · Blue circle ○
+═══════════════════════════════════════ */
+(function initHero() {
+  const canvas   = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, canvas.offsetWidth / canvas.offsetHeight, 0.1, 200);
+  camera.position.z = 6;
+
+  // ── Colour palette (logo exact)
+  const C = {
+    orange: new THREE.Color(0xF7991C),
+    green:  new THREE.Color(0x51B048),
+    yellow: new THREE.Color(0xEDC800),   // slightly deepened for vis on white
+    blue:   new THREE.Color(0x1AA8F5)
+  };
+
+  // ── Logo mark target positions (in Three.js world space, centered at origin)
+  // Scale: logo mark ~2.8 units wide, 2.2 units tall
+  function makeLogoTargets() {
+    const targets = [];
+
+    /* ORANGE: forward-slash /  from (-1.3, -0.9) to (-0.5, 0.9)  ~70 pts */
+    for (let i = 0; i < 70; i++) {
+      const t = i / 69;
+      targets.push({
+        x: -1.3 + t * 0.8  + (Math.random()-0.5)*0.09,
+        y: -0.9 + t * 1.8  + (Math.random()-0.5)*0.09,
+        z: (Math.random()-0.5)*0.15,
+        g: 0, col: C.orange
+      });
+    }
+
+    /* GREEN: vertical rectangle  (-0.25, -1.0) to (0.25, 0.9) ~80 pts */
+    for (let i = 0; i < 80; i++) {
+      targets.push({
+        x: -0.22 + Math.random()*0.44,
+        y: -1.0  + Math.random()*1.9,
+        z: (Math.random()-0.5)*0.12,
+        g: 1, col: C.green
+      });
+    }
+    /* GREEN circle inside rect */
+    for (let i = 0; i < 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      targets.push({
+        x: Math.cos(a)*0.16 + (Math.random()-0.5)*0.06,
+        y: Math.sin(a)*0.16 + 0 + (Math.random()-0.5)*0.06,
+        z: 0.05,
+        g: 1, col: new THREE.Color(0xffffff)
+      });
+    }
+
+    /* YELLOW: back-slash \  from (0.5, 0.9) to (1.3, -0.9)  ~70 pts */
+    for (let i = 0; i < 70; i++) {
+      const t = i / 69;
+      targets.push({
+        x: 0.5 + t * 0.8   + (Math.random()-0.5)*0.09,
+        y: 0.9 - t * 1.8   + (Math.random()-0.5)*0.09,
+        z: (Math.random()-0.5)*0.15,
+        g: 2, col: C.yellow
+      });
+    }
+
+    /* BLUE: circle outline at (-1.1, -1.4) r=0.38  ~48 pts */
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 48) * Math.PI * 2;
+      const r = 0.38 + (Math.random()-0.5)*0.06;
+      targets.push({
+        x: Math.cos(a)*r - 1.1,
+        y: Math.sin(a)*r - 1.4,
+        z: (Math.random()-0.5)*0.1,
+        g: 3, col: C.blue
+      });
+    }
+
+    return targets;
+  }
+
+  const logoTargets = makeLogoTargets();
+  const N = logoTargets.length; // ~396 logo particles
+
+  // ── Background ambient particles (800, all 4 colors, small, spread wide)
+  const BG = 800;
+  const bgGeo = new THREE.BufferGeometry();
+  const bgPos = new Float32Array(BG*3);
+  const bgCol = new Float32Array(BG*3);
+  const bgCols = [C.orange, C.green, C.yellow, C.blue];
+  for (let i = 0; i < BG; i++) {
+    bgPos[i*3]   = (Math.random()-0.5)*22;
+    bgPos[i*3+1] = (Math.random()-0.5)*16;
+    bgPos[i*3+2] = (Math.random()-0.5)*8 - 2;
+    const c = bgCols[Math.floor(Math.random()*4)];
+    bgCol[i*3]=c.r; bgCol[i*3+1]=c.g; bgCol[i*3+2]=c.b;
+  }
+  bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos,3));
+  bgGeo.setAttribute('color',    new THREE.BufferAttribute(bgCol,3));
+  const bgMat = new THREE.PointsMaterial({ size:0.055, vertexColors:true, transparent:true, opacity:0.5 });
+  scene.add(new THREE.Points(bgGeo, bgMat));
+
+  // ── Logo particles
+  const logoPosArr  = new Float32Array(N*3);
+  const logoColArr  = new Float32Array(N*3);
+  const logoVelArr  = new Float32Array(N*3);  // current "scattered" positions
+
+  // start scattered randomly
+  for (let i = 0; i < N; i++) {
+    logoPosArr[i*3]   = (Math.random()-0.5)*18;
+    logoPosArr[i*3+1] = (Math.random()-0.5)*12;
+    logoPosArr[i*3+2] = (Math.random()-0.5)*4;
+    logoVelArr[i*3]   = logoPosArr[i*3];
+    logoVelArr[i*3+1] = logoPosArr[i*3+1];
+    logoVelArr[i*3+2] = logoPosArr[i*3+2];
+    const c = logoTargets[i].col;
+    logoColArr[i*3]=c.r; logoColArr[i*3+1]=c.g; logoColArr[i*3+2]=c.b;
+  }
+
+  const logoGeo = new THREE.BufferGeometry();
+  logoGeo.setAttribute('position', new THREE.BufferAttribute(logoPosArr,3));
+  logoGeo.setAttribute('color',    new THREE.BufferAttribute(logoColArr,3));
+  const logoMat = new THREE.PointsMaterial({ size:0.12, vertexColors:true, transparent:true, opacity:0.9, sizeAttenuation:true });
+  const logoPoints = new THREE.Points(logoGeo, logoMat);
+  scene.add(logoPoints);
+
+  // ── Connection lines (between nearby same-group logo particles when formed)
+  const lineMat = new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, opacity:0.25 });
+  let lineObj = null;
+
+  function buildLines(formed) {
+    if (lineObj) { scene.remove(lineObj); lineObj.geometry.dispose(); lineObj = null; }
+    if (!formed) return;
+    const positions = []; const colors = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = i+1; j < N; j++) {
+        if (logoTargets[i].g !== logoTargets[j].g) continue;
+        const dx = logoPosArr[i*3]   - logoPosArr[j*3];
+        const dy = logoPosArr[i*3+1] - logoPosArr[j*3+1];
+        const dz = logoPosArr[i*3+2] - logoPosArr[j*3+2];
+        const d  = Math.sqrt(dx*dx+dy*dy+dz*dz);
+        if (d < 0.3) {
+          positions.push(logoPosArr[i*3],logoPosArr[i*3+1],logoPosArr[i*3+2]);
+          positions.push(logoPosArr[j*3],logoPosArr[j*3+1],logoPosArr[j*3+2]);
+          const c = logoTargets[i].col;
+          colors.push(c.r,c.g,c.b, c.r,c.g,c.b);
+        }
+      }
+    }
+    if (!positions.length) return;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions),3));
+    geo.setAttribute('color',    new THREE.BufferAttribute(new Float32Array(colors),3));
+    lineObj = new THREE.LineSegments(geo, lineMat);
+    scene.add(lineObj);
+  }
+
+  // ── State machine
+  // 'scatter'→(5s)→'forming'→(3s lerp)→'holding'→(4s)→'dispersing'→(2s lerp)→'scatter'
+  const states  = ['scatter','forming','holding','dispersing'];
+  let state     = 'scatter';
+  let stateTime = 0;
+  const stateDuration = { scatter:5, forming:2.8, holding:4, dispersing:2.2 };
+
+  // orbit angles for scatter phase
+  const orbitAngles = new Float32Array(N);
+  const orbitRadius = new Float32Array(N);
+  const orbitSpeed  = new Float32Array(N);
+  const orbitY      = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    orbitAngles[i] = Math.random()*Math.PI*2;
+    orbitRadius[i] = 1.5 + Math.random()*7;
+    orbitSpeed[i]  = (0.12 + Math.random()*0.25) * (Math.random()<0.5?1:-1);
+    orbitY[i]      = (Math.random()-0.5)*8;
+  }
+
+  let lerpT    = 0;
+  let formed   = false;
+  let linesBuilt = false;
+
+  // scatter target (current orbit position)
+  const scatterPos = new Float32Array(N*3);
+
+  // mouse
+  let targetCamX = 0, targetCamY = 0;
+  document.addEventListener('mousemove', e => {
+    targetCamX = (e.clientX / window.innerWidth  - 0.5) * 0.8;
+    targetCamY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+  });
+
+  let prevTime = performance.now();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const now  = performance.now();
+    const dt   = Math.min((now - prevTime) / 1000, 0.05);
+    prevTime   = now;
+    stateTime += dt;
+
+    // camera parallax
+    camera.position.x += (targetCamX - camera.position.x) * 0.04;
+    camera.position.y += (-targetCamY - camera.position.y) * 0.04;
+    camera.lookAt(0, 0, 0);
+
+    // bg particle gentle drift
+    for (let i = 0; i < BG; i++) {
+      bgGeo.attributes.position.array[i*3]   += Math.sin(now*0.0003 + i*0.7) * 0.003;
+      bgGeo.attributes.position.array[i*3+1] += Math.cos(now*0.0004 + i*0.5) * 0.002;
+    }
+    bgGeo.attributes.position.needsUpdate = true;
+
+    // update orbit scatter positions
+    for (let i = 0; i < N; i++) {
+      orbitAngles[i] += orbitSpeed[i] * dt;
+      scatterPos[i*3]   = Math.cos(orbitAngles[i]) * orbitRadius[i];
+      scatterPos[i*3+1] = orbitY[i] + Math.sin(orbitAngles[i]*0.6)*1.2;
+      scatterPos[i*3+2] = Math.sin(orbitAngles[i]) * orbitRadius[i] * 0.3;
+    }
+
+    /* ── State transitions ── */
+    if (state === 'scatter' && stateTime > stateDuration.scatter) {
+      state = 'forming'; stateTime = 0; lerpT = 0; formed = false; linesBuilt = false;
+    } else if (state === 'forming') {
+      lerpT = Math.min(lerpT + dt / stateDuration.forming, 1);
+      const ease = lerpT < 0.5 ? 2*lerpT*lerpT : -1+(4-2*lerpT)*lerpT; // ease in-out
+      for (let i = 0; i < N; i++) {
+        logoPosArr[i*3]   = scatterPos[i*3]   + (logoTargets[i].x - scatterPos[i*3])   * ease;
+        logoPosArr[i*3+1] = scatterPos[i*3+1] + (logoTargets[i].y - scatterPos[i*3+1]) * ease;
+        logoPosArr[i*3+2] = scatterPos[i*3+2] + (logoTargets[i].z - scatterPos[i*3+2]) * ease;
+      }
+      if (lerpT >= 1) { state = 'holding'; stateTime = 0; formed = true; buildLines(true); linesBuilt = true; }
+    } else if (state === 'holding') {
+      // gentle breathing pulse on the logo mark
+      const pulse = Math.sin(stateTime * 1.8) * 0.04;
+      for (let i = 0; i < N; i++) {
+        logoPosArr[i*3]   = logoTargets[i].x * (1 + pulse);
+        logoPosArr[i*3+1] = logoTargets[i].y * (1 + pulse);
+        logoPosArr[i*3+2] = logoTargets[i].z;
+      }
+      if (stateTime > stateDuration.holding) {
+        state = 'dispersing'; stateTime = 0; lerpT = 0;
+        buildLines(false); linesBuilt = false;
+        // randomise new scatter orbit
+        for (let i = 0; i < N; i++) {
+          orbitAngles[i] = Math.random()*Math.PI*2;
+          orbitRadius[i] = 1.5 + Math.random()*7;
+          orbitY[i]      = (Math.random()-0.5)*8;
+        }
+      }
+    } else if (state === 'dispersing') {
+      lerpT = Math.min(lerpT + dt / stateDuration.dispersing, 1);
+      const ease = lerpT*(2-lerpT); // ease out
+      for (let i = 0; i < N; i++) {
+        logoPosArr[i*3]   = logoTargets[i].x + (scatterPos[i*3]   - logoTargets[i].x) * ease;
+        logoPosArr[i*3+1] = logoTargets[i].y + (scatterPos[i*3+1] - logoTargets[i].y) * ease;
+        logoPosArr[i*3+2] = logoTargets[i].z + (scatterPos[i*3+2] - logoTargets[i].z) * ease;
+      }
+      if (lerpT >= 1) { state = 'scatter'; stateTime = 0; }
+    } else if (state === 'scatter') {
+      // free orbit
+      for (let i = 0; i < N; i++) {
+        logoPosArr[i*3]   = scatterPos[i*3];
+        logoPosArr[i*3+1] = scatterPos[i*3+1];
+        logoPosArr[i*3+2] = scatterPos[i*3+2];
+      }
+    }
+
+    logoGeo.attributes.position.needsUpdate = true;
+
+    // pulse opacity
+    logoMat.opacity = 0.75 + Math.sin(now*0.0015)*0.15;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  window.addEventListener('resize', () => {
+    const w = canvas.offsetWidth, h = canvas.offsetHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  });
+})();
+
+/* ═══════════════════════════════════════
+   POSITIONING SECTION: SECOND CANVAS
+   Heavy floating particle field — logo colors, large + small mix
+═══════════════════════════════════════ */
+(function initPos() {
+  const canvas   = document.getElementById('pos-canvas');
+  if (!canvas) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setClearColor(0x000000, 0);
+  renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
+  camera.position.z = 5;
+
+  const cols = [
+    new THREE.Color(0xF7991C),
+    new THREE.Color(0x51B048),
+    new THREE.Color(0xFDDB00),
+    new THREE.Color(0x1AA8F5)
+  ];
+
+  // Large glowing orbs
+  const orbGroup = new THREE.Group(); scene.add(orbGroup);
+  for (let i = 0; i < 12; i++) {
+    const geo = new THREE.SphereGeometry(0.04 + Math.random()*0.18, 8, 8);
+    const c   = cols[i % 4];
+    const mat = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55 });
+    const m   = new THREE.Mesh(geo, mat);
+    m.position.set((Math.random()-0.5)*12, (Math.random()-0.5)*8, (Math.random()-0.5)*3);
+    m.userData = { ox: m.position.x, oy: m.position.y, s: 0.3+Math.random()*0.7, p: Math.random()*Math.PI*2 };
+    orbGroup.add(m);
+  }
+
+  // Dense particle field
+  const N = 1400;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(N*3), col = new Float32Array(N*3), vel = new Float32Array(N*3);
+  for (let i = 0; i < N; i++) {
+    pos[i*3]   = (Math.random()-0.5)*20;
+    pos[i*3+1] = (Math.random()-0.5)*14;
+    pos[i*3+2] = (Math.random()-0.5)*6;
+    vel[i*3]   = (Math.random()-0.5)*0.008;
+    vel[i*3+1] = (Math.random()-0.5)*0.006;
+    vel[i*3+2] = 0;
+    const c = cols[Math.floor(Math.random()*4)];
+    col[i*3]=c.r; col[i*3+1]=c.g; col[i*3+2]=c.b;
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',    new THREE.BufferAttribute(col,3));
+  const mat = new THREE.PointsMaterial({ size:0.07, vertexColors:true, transparent:true, opacity:0.7 });
+  scene.add(new THREE.Points(geo, mat));
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.012;
+    for (let i = 0; i < N; i++) {
+      pos[i*3]   += vel[i*3];
+      pos[i*3+1] += vel[i*3+1];
+      if (pos[i*3]   >  10) pos[i*3]   = -10;
+      if (pos[i*3]   < -10) pos[i*3]   =  10;
+      if (pos[i*3+1] >   7) pos[i*3+1] = -7;
+      if (pos[i*3+1] <  -7) pos[i*3+1] =  7;
+    }
+    geo.attributes.position.needsUpdate = true;
+    orbGroup.children.forEach((m,i) => {
+      m.position.x = m.userData.ox + Math.sin(t*m.userData.s + m.userData.p)*1.4;
+      m.position.y = m.userData.oy + Math.cos(t*m.userData.s*0.7 + m.userData.p)*0.9;
+    });
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    const w = canvas.offsetWidth, h = canvas.offsetHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w/h;
+    camera.updateProjectionMatrix();
+  });
+})();
+
+/* ── AOS ── */
+AOS.init({ once: true, offset: 70, duration: 700, easing: 'ease-out-cubic' });
+
+/* ── STAT COUNTERS ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count);
+    let v = 0; const step = target / 55;
+    const id = setInterval(() => {
+      v += step;
+      if (v >= target) { el.textContent = target + '+'; clearInterval(id); }
+      else el.textContent = Math.floor(v) + '+';
+    }, 18);
+    observer.unobserve(el);
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach(el => observer.observe(el));
+
+/* ── RESULT PROGRESS BARS ── */
+const progObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const fill = e.target.querySelector('.result-progress-fill');
+    if (fill) fill.style.width = fill.dataset.width + '%';
+    progObs.unobserve(e.target);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.result-card').forEach(c => progObs.observe(c));
+
+/* ── GSAP SCROLL EFFECTS ── */
+gsap.registerPlugin(ScrollTrigger);
+
+// Section titles slide in
+document.querySelectorAll('.section-title').forEach(el => {
+  gsap.fromTo(el, { y: 24, opacity: 0 }, {
+    y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+  });
+});
+
+// Hero badge float
+gsap.to('.hero-badge', { y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+// Industry tags stagger
+gsap.fromTo('.industry-tag',
+  { y: 16, opacity: 0 },
+  { y: 0, opacity: 1, stagger: 0.06, duration: 0.5, ease: 'power2.out',
+    scrollTrigger: { trigger: '.industry-cloud', start: 'top 85%', once: true }
+  }
+);
+
+// CTA bg pulse
+gsap.to('.cta-bg', { scale: 1.15, opacity: 0.14, duration: 4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+// Stat bar bottom-line grow on hover
+document.querySelectorAll('.stat-item').forEach(s => {
+  s.addEventListener('mouseenter', () => gsap.to(s.querySelector('::before'), {}));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Creative — Showcase Gallery</title>
+  <meta name="description" content="WP Creative site showcase — three distinct design visions for one brand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#06080f;--surface:#0b0f1a;
+      --orange:#F7991C;--green:#51B048;--yellow:#FDDB00;--blue:#1AA8F5;
+      --cyan:#00d4ff;--purple:#7b2ff7;
+      --text:#ffffff;--muted:rgba(255,255,255,.45);
+      --font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+    }
+    html{overflow-x:hidden}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none;min-height:100vh}
+
+    /* ── CURSOR ── */
+    #cursor{width:10px;height:10px;border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;background:var(--orange);mix-blend-mode:screen;transition:width .2s,height .2s,background .2s}
+    #cursor-ring{width:36px;height:36px;border:1px solid rgba(247,153,28,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .14s ease,width .3s,height .3s,border-color .3s}
+
+    /* ── HEADER ── */
+    header{padding:32px 5%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10;border-bottom:1px solid rgba(255,255,255,.06)}
+    .h-logo img{height:30px}
+    .h-tagline{font-size:.78rem;color:var(--muted);font-family:var(--font-head);letter-spacing:.06em}
+    .h-cta{background:var(--orange);color:#fff;text-decoration:none;padding:9px 20px;border-radius:50px;font-family:var(--font-head);font-weight:600;font-size:.82rem;box-shadow:0 4px 16px rgba(247,153,28,.35);transition:transform .2s,box-shadow .3s}
+    .h-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(247,153,28,.5)}
+
+    /* ── HERO INTRO ── */
+    .intro{padding:36px 5% 16px;text-align:center;position:relative;overflow:hidden}
+    .intro::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(247,153,28,.06) 0%,transparent 60%);pointer-events:none}
+    .intro-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-family:var(--font-head);color:var(--orange);margin-bottom:10px;opacity:.8}
+    .intro-title{font-family:var(--font-head);font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin-bottom:6px}
+    .intro-title .t1{color:#fff}
+    .intro-title .t2{background:linear-gradient(120deg,var(--orange) 0%,var(--yellow) 40%,var(--green) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .intro-sub{font-size:.82rem;color:var(--muted);line-height:1.6;max-width:480px;margin:0 auto}
+
+    /* ── CARDS GRID ── */
+    .cards-section{padding:20px 5% 40px;position:relative}
+    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1300px;margin:0 auto}
+    @media(max-width:1100px){.cards-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:700px){.cards-grid{grid-template-columns:1fr}}
+
+    /* ── SITE CARD ── */
+    .site-card{border-radius:20px;overflow:hidden;position:relative;cursor:none;transition:transform .4s cubic-bezier(.175,.885,.32,1.275);display:block;text-decoration:none;border:1px solid rgba(255,255,255,.07)}
+    .site-card:hover{transform:translateY(-12px)}
+    /* gradient layer that follows mouse */
+    .site-card::before{content:'';position:absolute;inset:0;z-index:1;border-radius:20px;opacity:0;transition:opacity .35s;background:radial-gradient(circle 300px at var(--mx,50%) var(--my,50%),var(--glow-color),transparent)}
+    .site-card:hover::before{opacity:1}
+    /* top accent line */
+    .site-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:5;transition:opacity .3s;opacity:0}
+    .site-card:hover::after{opacity:1}
+    .site-card.s1{--glow-color:rgba(0,212,255,.12);background:#08090e}
+    .site-card.s1::after{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+    .site-card.s2{--glow-color:rgba(247,153,28,.1);background:#fafbfc}
+    .site-card.s2::after{background:linear-gradient(90deg,var(--orange),var(--green),var(--blue))}
+    .site-card.s3{--glow-color:rgba(26,168,245,.12);background:#040d1c}
+    .site-card.s3::after{background:linear-gradient(90deg,var(--blue),#4dc4ff)}
+
+    /* ── CARD PREVIEW (canvas + mini scene) ── */
+    .card-preview{position:relative;height:170px;overflow:hidden}
+    .card-canvas{position:absolute;inset:0;width:100%;height:100%}
+    /* Browser chrome mockup inside preview */
+    .card-browser{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:85%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden;backdrop-filter:blur(4px)}
+    .card-browser-bar{height:22px;background:rgba(255,255,255,.05);display:flex;align-items:center;gap:4px;padding:0 8px}
+    .cb-dot{width:6px;height:6px;border-radius:50%}
+    .card-browser-content{height:80px;padding:8px;display:flex;flex-direction:column;gap:4px}
+    .cb-line{border-radius:2px;background:rgba(255,255,255,.12)}
+    .site-card.s2 .cb-line{background:rgba(13,27,42,.12)}
+    .site-card.s2 .card-browser{background:rgba(13,27,42,.04);border-color:rgba(13,27,42,.1)}
+    .site-card.s2 .card-browser-bar{background:rgba(13,27,42,.06)}
+
+    /* ── CARD INFO ── */
+    .card-info{padding:16px 20px 20px;position:relative;z-index:2}
+    .card-num{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-head);margin-bottom:8px}
+    .site-card.s1 .card-num{color:var(--cyan)}
+    .site-card.s2 .card-num{color:var(--orange)}
+    .site-card.s3 .card-num{color:var(--blue)}
+    .card-title{font-family:var(--font-head);font-size:1.5rem;font-weight:700;margin-bottom:8px;line-height:1.1}
+    .site-card.s1 .card-title{color:#fff}
+    .site-card.s2 .card-title{color:#0d1b2a}
+    .site-card.s3 .card-title{color:#fff}
+    .card-desc{font-size:.85rem;line-height:1.65;margin-bottom:16px}
+    .site-card.s1 .card-desc{color:rgba(255,255,255,.45)}
+    .site-card.s2 .card-desc{color:#6b7c8e}
+    .site-card.s3 .card-desc{color:rgba(255,255,255,.45)}
+    .card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+    .ctag{font-size:.7rem;font-family:var(--font-head);padding:4px 10px;border-radius:4px;letter-spacing:.04em}
+    .site-card.s1 .ctag{background:rgba(0,212,255,.08);color:var(--cyan);border:1px solid rgba(0,212,255,.15)}
+    .site-card.s2 .ctag{background:rgba(247,153,28,.08);color:var(--orange);border:1px solid rgba(247,153,28,.2)}
+    .site-card.s3 .ctag{background:rgba(26,168,245,.08);color:var(--blue);border:1px solid rgba(26,168,245,.15)}
+    .card-cta-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:600;font-size:.88rem;padding:11px 22px;border-radius:8px;transition:transform .2s,box-shadow .3s}
+    .site-card.s1 .card-cta-btn{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;box-shadow:0 4px 16px rgba(0,212,255,.25)}
+    .site-card.s2 .card-cta-btn{background:var(--orange);color:#fff;box-shadow:0 4px 16px rgba(247,153,28,.3)}
+    .site-card.s3 .card-cta-btn{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,168,245,.3)}
+    .site-card:hover .card-cta-btn{transform:translateX(4px)}
+    .arrow{transition:transform .2s}
+    .site-card:hover .arrow{transform:translateX(4px)}
+
+    /* particle canvas per card */
+    .particle-canvas{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+    .site-card:hover .particle-canvas{opacity:1}
+
+    /* ── FOOTER ── */
+    .gallery-footer{padding:40px 5%;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .gallery-footer img{height:26px}
+    .gallery-footer p{font-size:.78rem;color:var(--muted)}
+    .gallery-footer a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .3s}
+    .gallery-footer a:hover{color:var(--orange)}
+
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.7)}}
+  </style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+
+<header>
+  <div class="h-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" style="background:#09102e;padding:5px 9px;border-radius:6px" /></div>
+  <span class="h-tagline">Showcase · Three Visions</span>
+  <a class="h-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
+</header>
+
+<div class="intro">
+  <p class="intro-label">WP Creative Design Showcase</p>
+  <h1 class="intro-title"><span class="t1">Three Visions.</span><br /><span class="t2">One Brand.</span></h1>
+  <p class="intro-sub">Three distinct site directions built for WP Creative — each with its own aesthetic, animation style, and visual language. Click any to explore.</p>
+</div>
+
+<div class="cards-section">
+  <div class="cards-grid">
+
+    <!-- CARD 1 — Dark Universe -->
+    <a href="site1.html" class="site-card s1" id="card1">
+      <canvas class="card-canvas" id="cv1"></canvas>
+      <canvas class="particle-canvas" id="pcv1"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:70%;height:8px;background:linear-gradient(90deg,rgba(0,212,255,.4),rgba(123,47,247,.3))"></div>
+            <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
+            <div class="cb-line" style="width:60%;height:5px"></div>
+            <div class="cb-line" style="width:40%;height:22px;background:linear-gradient(135deg,rgba(0,212,255,.5),rgba(123,47,247,.5));border-radius:11px;margin-top:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 01</div>
+        <h2 class="card-title">Dark Universe</h2>
+        <p class="card-desc">Sci-fi immersive experience. Three.js nebula, neon gradients, glassmorphism cards, and cinematic particle animations.</p>
+        <div class="card-tags">
+          <span class="ctag">Dark Theme</span><span class="ctag">Three.js</span><span class="ctag">Neon</span><span class="ctag">Glassmorphism</span>
+        </div>
+        <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 2 — Light Particle -->
+    <a href="site2.html" class="site-card s2" id="card2">
+      <canvas class="card-canvas" id="cv2"></canvas>
+      <canvas class="particle-canvas" id="pcv2"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:65%;height:8px;background:linear-gradient(90deg,rgba(247,153,28,.6),rgba(81,176,72,.4))"></div>
+            <div class="cb-line" style="width:88%;height:5px;margin-top:4px;background:rgba(13,27,42,.1)"></div>
+            <div class="cb-line" style="width:55%;height:5px;background:rgba(13,27,42,.08)"></div>
+            <div class="cb-line" style="width:44%;height:22px;background:var(--orange);border-radius:11px;margin-top:4px;opacity:.85"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 02</div>
+        <h2 class="card-title">Light Particle</h2>
+        <p class="card-desc">Brand-aligned light theme. Logo-colour particles form the WPC mark in real time. Clean, professional, true to wpcreative.com.au.</p>
+        <div class="card-tags">
+          <span class="ctag">Light Theme</span><span class="ctag">Logo Particles</span><span class="ctag">Brand Colours</span><span class="ctag">GSAP</span>
+        </div>
+        <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 3 — Blue Professional -->
+    <a href="site3.html" class="site-card s3" id="card3">
+      <canvas class="card-canvas" id="cv3"></canvas>
+      <canvas class="particle-canvas" id="pcv3"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:75%;height:10px;background:linear-gradient(90deg,rgba(26,168,245,.6),rgba(77,196,255,.4))"></div>
+            <div class="cb-line" style="width:88%;height:5px;margin-top:4px"></div>
+            <div class="cb-line" style="width:58%;height:5px"></div>
+            <div class="cb-line" style="width:42%;height:22px;background:var(--blue);border-radius:4px;margin-top:4px;opacity:.9"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 03</div>
+        <h2 class="card-title">Blue Professional</h2>
+        <p class="card-desc"> Logo veil zooms in on scroll to reveal best projects. Blue primary, cinematic.</p>
+        <div class="card-tags">
+          <span class="ctag">Blue Tone</span><span class="ctag">Scroll Reveal</span><span class="ctag">Editorial</span><span class="ctag">GSAP Pin</span>
+        </div>
+        <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<footer class="gallery-footer">
+  <img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" style="background:#09102e;padding:5px 9px;border-radius:6px" />
+  <p>© 2025 WP Creative Pty Ltd. Design Showcase.</p>
+  <div style="display:flex;gap:20px"><a href="https://www.wpcreative.com.au/" target="_blank" rel="noopener">Live Site</a><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Contact</a></div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor'),rng=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function a(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cur.style.transform=`translate(${mx-5}px,${my-5}px)`;rng.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(a)})();
+
+/* ── CARD GRADIENT FOLLOW MOUSE ── */
+document.querySelectorAll('.site-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+/* ── CANVAS MINI PREVIEWS ── */
+function initCardCanvas(id, bgColor, dotColors, size) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = () => canvas.offsetWidth, H = () => canvas.offsetHeight;
+  canvas.width = W(); canvas.height = H();
+
+  const N = 80;
+  const dots = Array.from({length: N}, () => ({
+    x: Math.random() * W(), y: Math.random() * H(),
+    vx: (Math.random()-.5)*.6, vy: (Math.random()-.5)*.5,
+    r: .8 + Math.random() * (size||2.2),
+    col: dotColors[Math.floor(Math.random()*dotColors.length)],
+    op: .3 + Math.random()*.5
+  }));
+
+  function draw() {
+    canvas.width = W(); canvas.height = H();
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, W(), H());
+
+    // draw connection lines between nearby dots
+    dots.forEach((a,i)=>{
+      dots.slice(i+1).forEach(b=>{
+        const d = Math.hypot(a.x-b.x, a.y-b.y);
+        if (d < 55 && a.col === b.col) {
+          ctx.beginPath();
+          ctx.strokeStyle = a.col.replace('1)', `${.12*(1-d/55)})`);
+          ctx.lineWidth = .5;
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      });
+    });
+
+    dots.forEach(d=>{
+      d.x += d.vx; d.y += d.vy;
+      if(d.x<0||d.x>W()) d.vx*=-1;
+      if(d.y<0||d.y>H()) d.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+      ctx.fillStyle = d.col.replace('1)', d.op+')');
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// Site 1 — dark, cyan/purple neon dots
+initCardCanvas('cv1', '#08090e',
+  ['rgba(0,212,255,1)','rgba(123,47,247,1)','rgba(255,45,120,1)','rgba(247,153,28,1)','rgba(255,255,255,1)'], 2);
+
+// Site 2 — light, logo color dots
+initCardCanvas('cv2', '#f4f7fb',
+  ['rgba(247,153,28,1)','rgba(81,176,72,1)','rgba(26,168,245,1)','rgba(253,219,0,1)'], 2.5);
+
+// Site 3 — deep navy, blue dots
+initCardCanvas('cv3', '#040d1c',
+  ['rgba(26,168,245,1)','rgba(77,196,255,1)','rgba(247,153,28,1)','rgba(255,255,255,1)'], 2);
+
+/* ── PER-CARD PARTICLE BURST ON HOVER ── */
+function initParticleCanvas(pcvId, cardId, colors) {
+  const pcv = document.getElementById(pcvId);
+  const card = document.getElementById(cardId);
+  if (!pcv || !card) return;
+  const ctx = pcv.getContext('2d');
+  let particles = [];
+  let raf = null;
+
+  function resize() { pcv.width = card.offsetWidth; pcv.height = card.offsetHeight; }
+  resize();
+
+  function spawnBurst(ex, ey) {
+    for (let i = 0; i < 22; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 3.5;
+      particles.push({
+        x: ex, y: ey,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        r: 1.5 + Math.random() * 3,
+        life: 1, decay: .025 + Math.random() * .02,
+        col: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, pcv.width, pcv.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += .06; // gravity
+      p.life -= p.decay;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = p.col + Math.floor(p.life * 255).toString(16).padStart(2,'0');
+      ctx.fill();
+    });
+    if (particles.length > 0) raf = requestAnimationFrame(animate);
+    else raf = null;
+  }
+
+  card.addEventListener('mouseenter', e => {
+    resize();
+    const r = card.getBoundingClientRect();
+    spawnBurst(e.clientX - r.left, e.clientY - r.top);
+    if (!raf) raf = requestAnimationFrame(animate);
+  });
+
+  card.addEventListener('mousemove', e => {
+    if (Math.random() < .15) {
+      const r = card.getBoundingClientRect();
+      spawnBurst(e.clientX - r.left, e.clientY - r.top);
+      if (!raf) raf = requestAnimationFrame(animate);
+    }
+  });
+}
+
+initParticleCanvas('pcv1','card1',['#00d4ff','#7b2ff7','#ff2d78','#F7991C']);
+initParticleCanvas('pcv2','card2',['#F7991C','#51B048','#FDDB00','#1AA8F5']);
+initParticleCanvas('pcv3','card3',['#1AA8F5','#4DC4FF','#F7991C','#ffffff']);
+
+/* ── GSAP ENTRANCE ── */
+gsap.from('.intro-label', {opacity:0, y:12, duration:.6, delay:.15});
+gsap.from('.intro-title', {opacity:0, y:30, duration:.9, delay:.35});
+gsap.from('.intro-sub',   {opacity:0, y:20, duration:.7, delay:.5});
+gsap.from('.site-card',   {opacity:0, y:50, duration:.8, stagger:.12, delay:.6, ease:'power3.out'});
+</script>
+</body>
+</html>

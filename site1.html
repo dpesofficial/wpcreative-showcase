@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Creative — Dark Universe</title>
+  <meta name="description" content="WP Creative — WordPress Agency for Marketing Teams. 1,200+ projects, 12+ years." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#05050a;--navy:#0d1b2a;--surface:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);
+      --orange:#F7991C;--green:#51B048;--yellow:#FDDB00;--blue:#1AA8F5;
+      --cyan:#00d4ff;--purple:#7b2ff7;--pink:#ff2d78;
+      --text:#ffffff;--muted:#7a90a4;
+      --font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+    }
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+    #cursor{width:10px;height:10px;background:var(--cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+    #cursor-ring{width:36px;height:36px;border:1px solid rgba(0,212,255,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .14s ease}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(9,16,46,0.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);transition:padding .3s}
+    nav.scrolled{padding:12px 5%}
+    .nav-logo img{height:32px}
+    .nav-links{display:flex;gap:28px;list-style:none}
+    .nav-links a{color:rgba(255,255,255,0.5);font-size:.875rem;font-family:var(--font-head);font-weight:500;text-decoration:none;transition:color .25s}
+    .nav-links a:hover{color:var(--cyan)}
+    .nav-cta{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border:none;padding:10px 22px;border-radius:50px;font-family:var(--font-head);font-weight:600;font-size:.85rem;cursor:none;text-decoration:none;box-shadow:0 0 20px rgba(0,212,255,.3);transition:transform .2s,box-shadow .3s}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 0 35px rgba(0,212,255,.5)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none}
+    .hamburger span{width:24px;height:2px;background:rgba(255,255,255,.7);border-radius:2px}
+
+    #hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 40% 50%,rgba(0,212,255,.04) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(123,47,247,.05) 0%,transparent 60%),var(--bg)}
+    #hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+    .hero-content{position:relative;z-index:2;text-align:center;padding:100px 20px 160px;max-width:880px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:50px;padding:7px 18px;font-size:.78rem;font-family:var(--font-head);color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px}
+    .badge-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite}
+    h1.hero-title{font-family:var(--font-head);font-size:clamp(2.8rem,6.5vw,5.6rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;color:#fff;margin-bottom:24px}
+    h1.hero-title .grad{background:linear-gradient(120deg,var(--cyan) 0%,var(--purple) 50%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-sub{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--muted);line-height:1.75;max-width:560px;margin:0 auto 40px}
+    .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border:none;padding:15px 34px;border-radius:50px;font-family:var(--font-head);font-weight:600;font-size:.95rem;cursor:none;text-decoration:none;box-shadow:0 6px 28px rgba(0,212,255,.35);transition:transform .2s,box-shadow .3s;display:inline-block}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,212,255,.5)}
+    .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.15);padding:15px 34px;border-radius:50px;font-family:var(--font-head);font-weight:500;font-size:.95rem;cursor:none;text-decoration:none;transition:border-color .3s,color .3s;display:inline-block}
+    .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+    .hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.07);backdrop-filter:blur(20px)}
+    .stat-item{flex:1;padding:22px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden}
+    .stat-item:last-child{border-right:none}
+    .stat-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+    .stat-item:nth-child(1)::before{background:var(--cyan)}
+    .stat-item:nth-child(2)::before{background:var(--green)}
+    .stat-item:nth-child(3)::before{background:var(--orange)}
+    .stat-num{font-family:var(--font-head);font-size:2rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .stat-label{font-size:.7rem;color:var(--muted);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+
+    section{padding:120px 5%;position:relative}
+    .container{max-width:1200px;margin:0 auto}
+    .section-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-family:var(--font-head);font-weight:600;margin-bottom:14px;color:var(--cyan)}
+    .section-title{font-family:var(--font-head);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;color:#fff}
+    .section-title .grad{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .section-sub{font-size:1rem;color:var(--muted);line-height:1.75;max-width:520px}
+    .section-head{max-width:1200px;margin:0 auto 64px}
+
+    #positioning{background:var(--navy);overflow:hidden;position:relative}
+    #pos-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.4}
+    .grid-line{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:70px 70px}
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+    .feature-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:34px 28px;backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:border-color .3s,transform .3s;transform-style:preserve-3d;will-change:transform}
+    .feature-card:hover{border-color:rgba(0,212,255,.3)}
+    .feature-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+    .feature-card:nth-child(1)::after{background:var(--cyan)}
+    .feature-card:nth-child(2)::after{background:var(--green)}
+    .feature-card:nth-child(3)::after{background:var(--purple)}
+    .feature-card:nth-child(4)::after{background:var(--orange)}
+    .feature-card:hover::after{opacity:1}
+    .feature-icon{width:50px;height:50px;border-radius:14px;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px}
+    .feature-name{font-family:var(--font-head);font-size:1.05rem;font-weight:600;margin-bottom:10px;color:#fff}
+    .feature-desc{font-size:.88rem;color:var(--muted);line-height:1.7}
+
+    #results{background:var(--bg)}
+    .results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+    .result-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .3s;cursor:none}
+    .result-card:hover{transform:translateY(-6px);border-color:rgba(0,212,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .result-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+    .result-card:nth-child(1)::before{background:var(--orange)}
+    .result-card:nth-child(2)::before{background:var(--green)}
+    .result-card:nth-child(3)::before{background:var(--cyan)}
+    .result-card:nth-child(4)::before{background:var(--purple)}
+    .result-card:nth-child(5)::before{background:var(--orange)}
+    .result-card:nth-child(6)::before{background:var(--green)}
+    .result-industry{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--font-head);margin-bottom:8px}
+    .result-client{font-family:var(--font-head);font-size:1.2rem;font-weight:700;margin-bottom:20px;color:#fff}
+    .result-metric{font-family:var(--font-head);font-size:2.8rem;font-weight:700;line-height:1}
+    .result-card:nth-child(1) .result-metric{color:var(--orange)}
+    .result-card:nth-child(2) .result-metric{color:var(--green)}
+    .result-card:nth-child(3) .result-metric{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .result-card:nth-child(4) .result-metric{color:var(--purple)}
+    .result-card:nth-child(5) .result-metric{color:var(--yellow)}
+    .result-card:nth-child(6) .result-metric{color:var(--green)}
+    .result-desc{font-size:.83rem;color:var(--muted);margin-top:6px}
+    .result-progress{margin-top:20px;height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+    .result-progress-fill{height:100%;border-radius:3px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+    .result-card:nth-child(1) .result-progress-fill{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+    .result-card:nth-child(2) .result-progress-fill{background:linear-gradient(90deg,var(--green),var(--cyan))}
+    .result-card:nth-child(3) .result-progress-fill{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+    .result-card:nth-child(4) .result-progress-fill{background:linear-gradient(90deg,var(--purple),var(--pink))}
+    .result-card:nth-child(5) .result-progress-fill{background:linear-gradient(90deg,var(--orange),var(--cyan))}
+    .result-card:nth-child(6) .result-progress-fill{background:linear-gradient(90deg,var(--green),var(--blue))}
+
+    #services{background:var(--navy)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+    .service-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:38px 32px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+    .service-card.featured{border-color:rgba(0,212,255,.4);box-shadow:0 0 40px rgba(0,212,255,.1)}
+    .service-card.featured::before{content:'Most Popular';position:absolute;top:18px;right:18px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;font-size:.68rem;font-family:var(--font-head);font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.06em;text-transform:uppercase}
+    .service-card:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+    .service-tier{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-family:var(--font-head);margin-bottom:12px}
+    .service-name{font-family:var(--font-head);font-size:1.5rem;font-weight:700;margin-bottom:8px;color:#fff}
+    .service-price{font-family:var(--font-head);font-size:.9rem;color:var(--muted);margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+    .service-price strong{font-size:1.7rem;color:#fff;font-weight:700}
+    .service-features{list-style:none;margin-bottom:28px}
+    .service-features li{padding:7px 0;font-size:.875rem;color:var(--muted);display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(255,255,255,.04)}
+    .service-features li::before{content:'→';color:var(--cyan);font-size:.8rem;margin-top:2px;flex-shrink:0}
+    .service-cta{display:block;text-align:center;text-decoration:none;padding:13px 24px;border-radius:50px;font-family:var(--font-head);font-weight:600;font-size:.88rem;transition:transform .2s}
+    .service-card.featured .service-cta{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;box-shadow:0 4px 20px rgba(0,212,255,.3)}
+    .service-card:not(.featured) .service-cta{border:1px solid var(--border);color:#fff}
+    .service-card:not(.featured) .service-cta:hover{border-color:var(--cyan);color:var(--cyan)}
+    .service-cta:hover{transform:translateY(-2px)}
+
+    #clients{background:var(--bg);overflow:hidden}
+    #clients .section-label{color:var(--orange)}
+    .marquee-wrap{overflow:hidden;margin-bottom:64px;position:relative}
+    .marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2}
+    .marquee-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+    .marquee-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+    .marquee-track{display:flex;gap:56px;align-items:center;animation:marquee 28s linear infinite;width:max-content}
+    .marquee-track:hover{animation-play-state:paused}
+    .marquee-logo{height:24px;opacity:.25;filter:grayscale(1) brightness(2);transition:opacity .3s,filter .3s;flex-shrink:0}
+    .marquee-logo:hover{opacity:.7;filter:grayscale(0) brightness(1)}
+    .marquee-logo-text{font-family:var(--font-head);font-size:.85rem;font-weight:600;color:rgba(255,255,255,.25);white-space:nowrap;letter-spacing:.04em;transition:color .3s}
+    .marquee-logo-text:hover{color:rgba(255,255,255,.7)}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+    .testimonial-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;backdrop-filter:blur(20px);transition:transform .3s,border-color .3s}
+    .testimonial-card:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.2)}
+    .testimonial-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+    .stars{font-size:.8rem;margin-bottom:12px;color:var(--yellow)}
+    .testimonial-text{font-size:.92rem;color:var(--muted);line-height:1.75;margin-bottom:20px;font-style:italic}
+    .testimonial-author{display:flex;align-items:center;gap:10px}
+    .t-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:.85rem;color:#fff}
+    .testimonial-card:nth-child(1) .t-avatar{background:linear-gradient(135deg,var(--orange),var(--yellow))}
+    .testimonial-card:nth-child(2) .t-avatar{background:linear-gradient(135deg,var(--green),var(--cyan))}
+    .testimonial-card:nth-child(3) .t-avatar{background:linear-gradient(135deg,var(--purple),var(--pink))}
+    .t-name{font-family:var(--font-head);font-size:.88rem;font-weight:600}
+    .t-role{font-size:.76rem;color:var(--muted)}
+
+    #team{background:var(--navy)}
+    #team .section-label{color:var(--green)}
+    .team-inner{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1060px;margin:0 auto}
+    .team-card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:40px 36px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;backdrop-filter:blur(20px);transform-style:preserve-3d}
+    .team-card:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .team-card:nth-child(1)::before{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+    .team-card:nth-child(2)::before{background:linear-gradient(90deg,var(--green),var(--blue))}
+    .team-avatar-wrap{position:relative;width:88px;height:88px;margin-bottom:20px}
+    .team-avatar{width:88px;height:88px;border-radius:50%;object-fit:cover}
+    .team-card:nth-child(1) .team-avatar{border:2px solid var(--cyan)}
+    .team-card:nth-child(2) .team-avatar{border:2px solid var(--green)}
+    .avatar-fb{width:88px;height:88px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1.5rem;color:#fff}
+    .team-card:nth-child(1) .avatar-fb{background:linear-gradient(135deg,var(--cyan),var(--purple))}
+    .team-card:nth-child(2) .avatar-fb{background:linear-gradient(135deg,var(--green),var(--blue))}
+    .avatar-ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed;animation:spin 10s linear infinite}
+    .team-card:nth-child(1) .avatar-ring{border-color:rgba(0,212,255,.35)}
+    .team-card:nth-child(2) .avatar-ring{border-color:rgba(81,176,72,.35);animation-direction:reverse}
+    .team-role{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-family:var(--font-head);font-weight:600;margin-bottom:6px}
+    .team-card:nth-child(1) .team-role{color:var(--cyan)}
+    .team-card:nth-child(2) .team-role{color:var(--green)}
+    .team-name{font-family:var(--font-head);font-size:1.7rem;font-weight:700;margin-bottom:14px;color:#fff}
+    .team-bio{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:22px}
+    .team-quote{font-size:.88rem;color:#fff;font-style:italic;padding:14px 18px;border-radius:0 12px 12px 0;border-left:3px solid}
+    .team-card:nth-child(1) .team-quote{border-left-color:var(--cyan);background:rgba(0,212,255,.06)}
+    .team-card:nth-child(2) .team-quote{border-left-color:var(--green);background:rgba(81,176,72,.06)}
+
+    #industries{background:var(--bg);text-align:center}
+    #industries .section-label{color:var(--purple)}
+    .industry-cloud{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:880px;margin:0 auto}
+    .industry-tag{background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:9px 20px;font-family:var(--font-head);font-size:.875rem;color:var(--muted);transition:all .3s;cursor:none}
+    .industry-tag:hover{transform:translateY(-3px);background:rgba(0,212,255,.06);border-color:rgba(0,212,255,.3);color:var(--cyan)}
+
+    #cta{background:var(--navy);text-align:center;position:relative;overflow:hidden}
+    .cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,212,255,.06) 0%,rgba(123,47,247,.04) 40%,transparent 70%);pointer-events:none}
+    .cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+    #cta .section-label{color:var(--cyan)}
+    .cta-sub{font-size:1.05rem;color:var(--muted);margin-bottom:40px;line-height:1.75}
+    .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn-green{background:var(--green);color:#fff;border:none;padding:15px 34px;border-radius:50px;font-family:var(--font-head);font-weight:600;font-size:.95rem;cursor:none;text-decoration:none;box-shadow:0 6px 24px rgba(81,176,72,.35);transition:transform .2s,box-shadow .3s;display:inline-block}
+    .btn-green:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(81,176,72,.5)}
+
+    footer{background:#03030a;padding:48px 5% 32px;border-top:1px solid rgba(255,255,255,.06)}
+    .footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+    .footer-logo img{height:28px}
+    .footer-copy{font-size:.8rem;color:rgba(255,255,255,.25)}
+    .footer-links{display:flex;gap:24px}
+    .footer-links a{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s}
+    .footer-links a:hover{color:var(--cyan)}
+
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    @media(max-width:900px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.team-inner{grid-template-columns:1fr}section{padding:80px 5%}}
+    [data-aos]{will-change:transform,opacity}
+  </style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+<nav id="navbar">
+  <div class="nav-logo"><a href="#hero"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></a></div>
+  <ul class="nav-links">
+    <li><a href="#positioning">What We Do</a></li><li><a href="#results">Results</a></li>
+    <li><a href="#services">Services</a></li><li><a href="#clients">Clients</a></li><li><a href="#team">Team</a></li>
+  </ul>
+  <a class="nav-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge" data-aos="fade-down" data-aos-duration="700"><span class="badge-dot"></span>Marketechs™ — WordPress Agency Australia</div>
+    <h1 class="hero-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="80">WordPress Agency for<br /><span class="grad">Marketing Teams</span></h1>
+    <p class="hero-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="180">We help marketing teams move faster, execute better, and turn their website into a real growth engine.</p>
+    <div class="hero-actions" data-aos="fade-up" data-aos-duration="800" data-aos-delay="280">
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Session</a>
+      <a href="#results" class="btn-ghost">View Our Results</a>
+    </div>
+  </div>
+  <div class="hero-stats" data-aos="fade-up" data-aos-duration="700" data-aos-delay="400">
+    <div class="stat-item"><div class="stat-num" data-count="1200">0</div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="12">0</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num" data-count="100">0</div><div class="stat-label">5-Star Reviews</div></div>
+  </div>
+</section>
+
+<section id="positioning">
+  <div class="grid-line"></div>
+  <canvas id="pos-canvas"></canvas>
+  <div class="section-head container" style="position:relative;z-index:2" data-aos="fade-up">
+    <p class="section-label">Why WP Creative</p>
+    <h2 class="section-title">Built Different.<br /><span class="grad">Wired for Growth.</span></h2>
+    <p class="section-sub">Most developers lack marketing expertise. Most marketing agencies can't execute. We're the bridge.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card" data-tilt data-tilt-max="8" data-aos="fade-up"><div class="feature-icon">🧠</div><div class="feature-name">Marketechs™</div><div class="feature-desc">Not just developers, not just marketers. A rare blend of technical precision and commercial marketing vision.</div></div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="90"><div class="feature-icon">⚡</div><div class="feature-name">No Account Managers</div><div class="feature-desc">Direct access to senior developers. No briefing chains. Emergencies resolved within minutes, not days.</div></div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="180"><div class="feature-icon">🚀</div><div class="feature-name">GrowthStack™ Framework</div><div class="feature-desc">We optimise before we rebuild. Our framework turns existing sites into growth engines without costly rebuilds.</div></div>
+    <div class="feature-card" data-tilt data-tilt-max="8" data-aos="fade-up" data-aos-delay="270"><div class="feature-icon">🏠</div><div class="feature-name">100% In-House Team</div><div class="feature-desc">Every developer, designer, and strategist is in-house. No outsourcing, no freelancers, no surprise handoffs.</div></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="section-head container" data-aos="fade-up">
+    <p class="section-label">Case Studies</p>
+    <h2 class="section-title">Results That <span class="grad">Move the Needle</span></h2>
+    <p class="section-sub">Real outcomes for real businesses. Every number is a story of growth we built together.</p>
+  </div>
+  <div class="results-grid container">
+    <div class="result-card" data-aos="fade-up"><div class="result-industry">B2B / HR Tech</div><div class="result-client">Flare HR</div><div class="result-metric">+108%</div><div class="result-desc">Traffic increase in 15 months</div><div class="result-progress"><div class="result-progress-fill" data-width="78"></div></div></div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="70"><div class="result-industry">Finance</div><div class="result-client">Ironfish</div><div class="result-metric">+100%</div><div class="result-desc">Traffic growth in 6 months</div><div class="result-progress"><div class="result-progress-fill" data-width="72"></div></div></div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="140"><div class="result-industry">Retail / Furniture</div><div class="result-client">Crown Furniture</div><div class="result-metric">+145%</div><div class="result-desc">User engagement increase</div><div class="result-progress"><div class="result-progress-fill" data-width="88"></div></div></div>
+    <div class="result-card" data-aos="fade-up"><div class="result-industry">Retail / eCommerce</div><div class="result-client">Gregory Jewellers</div><div class="result-metric">+144%</div><div class="result-desc">Mobile speed increase</div><div class="result-progress"><div class="result-progress-fill" data-width="87"></div></div></div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="70"><div class="result-industry">Manufacturing</div><div class="result-client">Tile Factory Outlet</div><div class="result-metric">+75%</div><div class="result-desc">Quote requests increase</div><div class="result-progress"><div class="result-progress-fill" data-width="58"></div></div></div>
+    <div class="result-card" data-aos="fade-up" data-aos-delay="140"><div class="result-industry">Non-profit</div><div class="result-client">Vision of Humanity</div><div class="result-metric">1.7M</div><div class="result-desc">Annual visitors · 50k keywords</div><div class="result-progress"><div class="result-progress-fill" data-width="95"></div></div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head container" data-aos="fade-up">
+    <p class="section-label">Services & Pricing</p>
+    <h2 class="section-title">Choose Your <span class="grad">Growth Plan</span></h2>
+    <p class="section-sub">From one-off builds to fully managed growth partnerships.</p>
+  </div>
+  <div class="services-grid container">
+    <div class="service-card" data-tilt data-tilt-max="5" data-aos="fade-up"><div class="service-tier">One-off Build</div><div class="service-name">Custom Website</div><div class="service-price">From <strong>$15,000</strong></div><ul class="service-features"><li>Discovery workshop + strategy</li><li>Conversion-focused UX/UI design</li><li>WordPress development</li><li>Third-party integrations</li><li>SEO foundations + analytics</li><li>CMS training + handover</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Get a Quote</a></div>
+    <div class="service-card featured" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="100"><div class="service-tier">Recurring · Monthly</div><div class="service-name">Performance Plan</div><div class="service-price"><strong>$5,500</strong> / month</div><ul class="service-features"><li>Dedicated delivery team</li><li>Sprint-based execution</li><li>Core Web Vitals optimisation</li><li>CRO + behaviour analysis</li><li>Landing page optimisation</li><li>Technical SEO</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Book a Strategy Call</a></div>
+    <div class="service-card" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="200"><div class="service-tier">Enterprise · Monthly</div><div class="service-name">Enterprise Plan</div><div class="service-price"><strong>$9,900</strong> / month</div><ul class="service-features"><li>Enterprise-grade resources</li><li>Weekly progress reviews</li><li>Quarterly business reviews</li><li>Advanced UX/UI execution</li><li>ERP/CRM integrations</li><li>Direct developer access</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="service-cta">Talk to Us</a></div>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="section-head container" data-aos="fade-up" style="text-align:center"><p class="section-label">Trusted By</p><h2 class="section-title">Brands That <span class="grad">Trust Our Work</span></h2></div>
+  <div class="marquee-wrap" data-aos="fade-up">
+    <div class="marquee-track">
+      <span class="marquee-logo-text">University of Oxford</span><span class="marquee-logo-text">Deloitte Digital</span><span class="marquee-logo-text">Transport for NSW</span><span class="marquee-logo-text">UTS</span><span class="marquee-logo-text">UNSW</span><img class="marquee-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" /><span class="marquee-logo-text">nib Eyecare</span><span class="marquee-logo-text">Bonds</span><span class="marquee-logo-text">Flare HR</span><span class="marquee-logo-text">Crown Furniture</span>
+      <span class="marquee-logo-text">University of Oxford</span><span class="marquee-logo-text">Deloitte Digital</span><span class="marquee-logo-text">Transport for NSW</span><span class="marquee-logo-text">UTS</span><span class="marquee-logo-text">UNSW</span><img class="marquee-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" /><span class="marquee-logo-text">nib Eyecare</span><span class="marquee-logo-text">Bonds</span><span class="marquee-logo-text">Flare HR</span><span class="marquee-logo-text">Crown Furniture</span>
+    </div>
+  </div>
+  <div class="testimonials-grid container">
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up"><div class="stars">★★★★★</div><p class="testimonial-text">"Hands down the best development agency we've worked with. They understand both technical and marketing sides like no one else."</p><div class="testimonial-author"><div class="t-avatar">SR</div><div><div class="t-name">Scott Roberts</div><div class="t-role">Studio Helm</div></div></div></div>
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="100"><div class="stars">★★★★★</div><p class="testimonial-text">"Excellent project managers with the skills to resolve issues efficiently. They feel like an extension of our team — responsive and proactive."</p><div class="testimonial-author"><div class="t-avatar">MM</div><div><div class="t-name">Minsha Mueen</div><div class="t-role">Flare HR</div></div></div></div>
+    <div class="testimonial-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="200"><div class="stars">★★★★★</div><p class="testimonial-text">"Very cost effective with strong delivery capability. WP Creative consistently delivers quality work on time and within budget."</p><div class="testimonial-author"><div class="t-avatar">PW</div><div><div class="t-name">Pete Williams</div><div class="t-role">Deloitte Digital</div></div></div></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-head container" data-aos="fade-up" style="text-align:center;margin-bottom:56px"><p class="section-label">The Founders</p><h2 class="section-title">The Minds <span class="grad">Behind the Work</span></h2><p class="section-sub" style="margin:0 auto">Built to close the gap between marketing ambition and technical execution.</p></div>
+  <div class="team-inner">
+    <div class="team-card" data-tilt data-tilt-max="4" data-aos="fade-right">
+      <div class="team-avatar-wrap"><img class="team-avatar" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Nirmal-Gyanwali.jpg" alt="Nirmal Gyanwali" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="avatar-fb">NG</div><div class="avatar-ring"></div></div>
+      <div class="team-role">Founder & CEO</div><div class="team-name">Nirmal Gyanwali</div>
+      <p class="team-bio">16+ years turning websites into revenue machines. Nirmal built WP Creative from a one-man consultancy into Australia's most commercially-minded WordPress agency.</p>
+      <blockquote class="team-quote">"Your website should be your best marketing asset, not a growth bottleneck."</blockquote>
+    </div>
+    <div class="team-card" data-tilt data-tilt-max="4" data-aos="fade-left">
+      <div class="team-avatar-wrap"><img class="team-avatar" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Saba-Kafley.jpg" alt="Saba Kafley" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="avatar-fb">SK</div><div class="avatar-ring"></div></div>
+      <div class="team-role">Co-founder & Account Director</div><div class="team-name">Saba Kafley</div>
+      <p class="team-bio">Nearly a decade in UX/UI and client delivery. Saba is the reason clients stay. Meticulous attention to detail and relentless focus on client success.</p>
+      <blockquote class="team-quote">"Great delivery is about understanding what success looks like for each client."</blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="section-head container" data-aos="fade-up" style="text-align:center"><p class="section-label">Industries</p><h2 class="section-title">We Work Across <span class="grad">Every Sector</span></h2></div>
+  <div class="industry-cloud" style="max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:center" data-aos="fade-up" data-aos-delay="100">
+    <span class="industry-tag">Healthcare</span><span class="industry-tag">Finance</span><span class="industry-tag">Legal</span><span class="industry-tag">Education</span><span class="industry-tag">Retail & eCommerce</span><span class="industry-tag">Non-profit</span><span class="industry-tag">Travel</span><span class="industry-tag">Media & Publishing</span><span class="industry-tag">Manufacturing</span><span class="industry-tag">HR & B2B SaaS</span><span class="industry-tag">Hospitality</span><span class="industry-tag">Government</span>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <p class="section-label" data-aos="fade-up">Ready to Grow?</p>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="80">Let's Turn Your Website Into a <span class="grad">Growth Engine</span></h2>
+    <p class="cta-sub" data-aos="fade-up" data-aos-delay="160">Book a free strategy session. No pitch decks. No fluff. Just a direct conversation about what's holding your website back.</p>
+    <div class="cta-actions" data-aos="fade-up" data-aos-delay="240">
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Session</a>
+      <a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener" class="btn-green">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></div>
+    <div class="footer-copy">© 2025 WP Creative Pty Ltd. All rights reserved.</div>
+    <div class="footer-links"><a href="https://www.wpcreative.com.au/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Contact</a><a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener">Portfolio</a></div>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function a(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cursor.style.transform=`translate(${mx-5}px,${my-5}px)`;ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(a)})();
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>60));
+
+(function initHero(){
+  const canvas=document.getElementById('hero-canvas');
+  const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0,0);R.setSize(canvas.offsetWidth,canvas.offsetHeight);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,canvas.offsetWidth/canvas.offsetHeight,.1,200);
+  cam.position.z=6;
+  const cols=[new THREE.Color(0x00d4ff),new THREE.Color(0x7b2ff7),new THREE.Color(0xF7991C),new THREE.Color(0x51B048),new THREE.Color(0xffffff)];
+  const N=1800,geo=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=(Math.random()-.5)*20;pos[i*3+2]=(Math.random()-.5)*15-3;const c=cols[Math.floor(Math.random()*cols.length)];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.05,vertexColors:true,transparent:true,opacity:.75})));
+  const orbs=new THREE.Group();scene.add(orbs);
+  [0x00d4ff,0x7b2ff7,0xff2d78,0xF7991C,0x51B048].forEach((c,i)=>{
+    const m=new THREE.Mesh(new THREE.SphereGeometry(.06+Math.random()*.22,8,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.55}));
+    m.position.set((Math.random()-.5)*8,(Math.random()-.5)*5,(Math.random()-.5)*3);
+    m.userData={ox:m.position.x,oy:m.position.y,s:.3+Math.random()*.6,p:Math.random()*Math.PI*2};orbs.add(m);
+  });
+  let tx=0,ty=0;
+  document.addEventListener('mousemove',e=>{tx=(e.clientX/innerWidth-.5)*.6;ty=(e.clientY/innerHeight-.5)*.3});
+  let t=0;
+  (function a(){t+=.008;requestAnimationFrame(a);cam.position.x+=(tx-cam.position.x)*.04;cam.position.y+=(-ty-cam.position.y)*.04;cam.lookAt(0,0,0);
+    orbs.children.forEach(m=>{m.position.x=m.userData.ox+Math.sin(t*m.userData.s+m.userData.p)*1.6;m.position.y=m.userData.oy+Math.cos(t*m.userData.s*.7+m.userData.p)*.9});
+    R.render(scene,cam);})();
+  window.addEventListener('resize',()=>{const w=canvas.offsetWidth,h=canvas.offsetHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});
+})();
+
+(function initPos(){
+  const canvas=document.getElementById('pos-canvas');if(!canvas)return;
+  const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setClearColor(0,0);R.setSize(canvas.offsetWidth,canvas.offsetHeight);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,canvas.offsetWidth/canvas.offsetHeight,.1,100);cam.position.z=5;
+  const cols=[new THREE.Color(0x00d4ff),new THREE.Color(0x7b2ff7),new THREE.Color(0xF7991C),new THREE.Color(0x51B048)];
+  const N=1000,geo=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3),vel=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*18;pos[i*3+1]=(Math.random()-.5)*12;pos[i*3+2]=(Math.random()-.5)*4;vel[i*3]=(Math.random()-.5)*.006;vel[i*3+1]=(Math.random()-.5)*.005;const c=cols[i%4];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({size:.06,vertexColors:true,transparent:true,opacity:.65})));
+  (function a(){requestAnimationFrame(a);for(let i=0;i<N;i++){pos[i*3]+=vel[i*3];pos[i*3+1]+=vel[i*3+1];if(Math.abs(pos[i*3])>9)vel[i*3]*=-1;if(Math.abs(pos[i*3+1])>6)vel[i*3+1]*=-1}geo.attributes.position.needsUpdate=true;R.render(scene,cam)})();
+  window.addEventListener('resize',()=>{const w=canvas.offsetWidth,h=canvas.offsetHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()});
+})();
+
+AOS.init({once:true,offset:70,duration:700,easing:'ease-out-cubic'});
+const ob=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=parseInt(el.dataset.count);let v=0;const s=t/55,id=setInterval(()=>{v+=s;if(v>=t){el.textContent=t+'+';clearInterval(id)}else el.textContent=Math.floor(v)+'+'},18);ob.unobserve(el)})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>ob.observe(el));
+const po=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const f=e.target.querySelector('.result-progress-fill');if(f)f.style.width=f.dataset.width+'%';po.unobserve(e.target)})},{threshold:.4});
+document.querySelectorAll('.result-card').forEach(c=>po.observe(c));
+gsap.registerPlugin(ScrollTrigger);
+document.querySelectorAll('.section-title').forEach(el=>gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+gsap.to('.hero-badge',{y:-5,duration:2.8,repeat:-1,yoyo:true,ease:'sine.inOut'});
+gsap.fromTo('.industry-tag',{y:14,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'power2.out',scrollTrigger:{trigger:'#industries',start:'top 85%',once:true}});
+</script>
+</body>
+</html>

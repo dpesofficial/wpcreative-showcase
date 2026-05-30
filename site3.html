@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Creative — Professional</title>
+  <meta name="description" content="WP Creative — WordPress Agency for Marketing Teams. 1,200+ projects, 12+ years of excellence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#040D1C;--surface:#071428;--blue:#1AA8F5;--blue-light:#4DC4FF;--blue-dark:#0D7FBF;
+      --orange:#F7991C;--green:#51B048;--yellow:#FDDB00;
+      --text:#ffffff;--muted:rgba(255,255,255,.5);--border:rgba(26,168,245,.12);
+      --card:rgba(26,168,245,.04);--font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+    }
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+    #cursor{width:10px;height:10px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+    #cursor-ring{width:36px;height:36px;border:1px solid rgba(26,168,245,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:transform .14s ease}
+
+    /* ── NAV ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(9,16,46,.95);backdrop-filter:blur(24px);border-bottom:1px solid rgba(26,168,245,.1);transition:padding .3s}
+    nav.scrolled{padding:13px 5%}
+    .nav-logo img{height:32px}
+    .nav-links{display:flex;gap:28px;list-style:none}
+    .nav-links a{color:var(--muted);font-size:.875rem;font-family:var(--font-head);font-weight:500;text-decoration:none;transition:color .25s}
+    .nav-links a:hover{color:var(--blue)}
+    .nav-cta{background:var(--blue);color:#fff;border:none;padding:10px 22px;border-radius:6px;font-family:var(--font-head);font-weight:600;font-size:.85rem;cursor:none;text-decoration:none;box-shadow:0 4px 20px rgba(26,168,245,.35);transition:transform .2s,box-shadow .3s}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,168,245,.5)}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none}
+    .hamburger span{width:24px;height:2px;background:rgba(255,255,255,.7);border-radius:2px}
+
+    /* ── HERO / REVEAL ZONE ── */
+    #reveal-wrap{height:120vh;position:relative}
+    #reveal-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+
+    /* Background gradient */
+    #reveal-sticky::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(26,168,245,.08) 0%,transparent 55%),radial-gradient(ellipse at 75% 60%,rgba(247,153,28,.05) 0%,transparent 50%),var(--bg);z-index:0}
+
+    /* Grid overlay */
+    #reveal-sticky::after{content:'';position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(26,168,245,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(26,168,245,.035) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+    /* ── LOGO VEIL (transparent WPC mark shapes, large) ── */
+    #logo-veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none;transform-origin:center center}
+    .veil-svg{width:min(75vw,700px);height:auto;opacity:1}
+
+    /* ── HERO TEXT ── */
+    #hero-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:4;text-align:center;padding:0 20px}
+    .hero-eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;font-family:var(--font-head);color:var(--blue);margin-bottom:20px;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+    .hero-eyebrow.visible{opacity:1;transform:translateY(0)}
+    h1.h1{font-family:var(--font-head);font-size:clamp(3rem,7vw,6.5rem);font-weight:700;line-height:1;letter-spacing:-.04em;color:#fff;margin-bottom:16px}
+    h1.h1 em{font-style:normal;color:var(--blue)}
+    .hero-tagline{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:480px;line-height:1.7;margin-bottom:36px}
+    .hero-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn-blue{background:var(--blue);color:#fff;border:none;padding:14px 32px;border-radius:6px;font-family:var(--font-head);font-weight:600;font-size:.9rem;cursor:none;text-decoration:none;box-shadow:0 6px 24px rgba(26,168,245,.4);transition:transform .2s,box-shadow .3s;display:inline-block}
+    .btn-blue:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(26,168,245,.55)}
+    .btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);padding:14px 32px;border-radius:6px;font-family:var(--font-head);font-weight:500;font-size:.9rem;cursor:none;text-decoration:none;transition:border-color .3s,color .3s;display:inline-block}
+    .btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+    .scroll-cue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.4}
+    .scroll-cue span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-family:var(--font-head)}
+    .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--blue),transparent)}
+
+    /* ── PROJECT GRID (revealed on scroll) ── */
+    #project-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:12px;padding:100px 5% 40px;z-index:5;opacity:0;pointer-events:none}
+    #project-grid.active{pointer-events:auto}
+    .proj-item{border-radius:12px;overflow:hidden;position:relative;opacity:0;transform:translateY(30px) scale(.92);background:var(--surface);border:1px solid var(--border)}
+    .proj-browser{height:100%}
+    .proj-bar{height:28px;background:rgba(255,255,255,.05);display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+    .proj-dot{width:7px;height:7px;border-radius:50%}
+    .proj-dot:nth-child(1){background:#ff5f57}
+    .proj-dot:nth-child(2){background:#febc2e}
+    .proj-dot:nth-child(3){background:#28c840}
+    .proj-screen{height:calc(100% - 28px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:16px;position:relative;overflow:hidden}
+    .proj-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+    .proj-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,13,28,.92) 0%,rgba(4,13,28,.3) 60%,transparent 100%)}
+    .proj-info{position:relative;z-index:1}
+    .proj-industry{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-family:var(--font-head);margin-bottom:4px}
+    .proj-client{font-family:var(--font-head);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:4px}
+    .proj-metric{font-family:var(--font-head);font-size:1.4rem;font-weight:700;color:var(--blue)}
+
+    /* project bg images */
+    .proj-item:nth-child(1) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2024/12/Mask-group-6.jpg);background-size:cover;background-position:center}
+    .proj-item:nth-child(2) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2025/02/header2.png);background-size:cover;background-position:center top}
+    .proj-item:nth-child(3) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2024/12/Mask-group-5.jpg);background-size:cover;background-position:center}
+    .proj-item:nth-child(4) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2021/06/theoptical.png);background-size:cover;background-position:center top}
+    .proj-item:nth-child(5) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2025/03/Wordpress-developer-sydney.png);background-size:cover;background-position:center}
+    .proj-item:nth-child(6) .proj-bg{background-image:url(https://wpcreative.com.au/wp-content/uploads/2024/12/Mask-group-6.jpg);background-size:cover;background-position:center 30%}
+
+    /* ── STATS BAR ── */
+    .stats-bar{background:rgba(26,168,245,.06);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex}
+    .stat-cell{flex:1;padding:28px 20px;text-align:center;border-right:1px solid var(--border)}
+    .stat-cell:last-child{border-right:none}
+    .stat-n{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--blue)}
+    .stat-l{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+    /* ── SECTIONS ── */
+    section{padding:120px 5%;position:relative}
+    .container{max-width:1200px;margin:0 auto}
+    .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-family:var(--font-head);font-weight:600;margin-bottom:14px;color:var(--blue)}
+    .s-title{font-family:var(--font-head);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;margin-bottom:18px;color:#fff}
+    .s-sub{font-size:1rem;color:var(--muted);line-height:1.75;max-width:520px}
+    .s-head{max-width:1200px;margin:0 auto 64px}
+
+    /* ── FEATURES (editorial grid) ── */
+    #features{background:var(--surface)}
+    .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:1200px;margin:0 auto;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .feat-cell{padding:48px 44px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;transition:background .3s}
+    .feat-cell:hover{background:rgba(26,168,245,.05)}
+    .feat-cell:nth-child(2n){border-right:none}
+    .feat-cell:nth-child(3),.feat-cell:nth-child(4){border-bottom:none}
+    .feat-num{font-family:var(--font-head);font-size:3.5rem;font-weight:700;color:rgba(26,168,245,.12);line-height:1;margin-bottom:16px;letter-spacing:-.04em}
+    .feat-name{font-family:var(--font-head);font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:12px}
+    .feat-desc{font-size:.9rem;color:var(--muted);line-height:1.7}
+    .feat-cell::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--blue);transition:height .4s ease}
+    .feat-cell:hover::before{height:100%}
+    @media(max-width:700px){.feat-grid{grid-template-columns:1fr}.feat-cell:nth-child(2n){border-right:0}.feat-cell{border-right:none!important;border-bottom:1px solid var(--border)!important}}
+
+    /* ── RESULTS (horizontal scroll on large, grid on mobile) ── */
+    #results-s{background:var(--bg)}
+    #results-s .eyebrow{color:var(--orange)}
+    .results-scroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+    .res-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:none}
+    .res-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 0 1px rgba(26,168,245,.2)}
+    .res-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px}
+    .res-card:nth-child(odd)::before{background:var(--blue)}
+    .res-card:nth-child(even)::before{background:var(--orange)}
+    .res-ind{font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--font-head);margin-bottom:6px}
+    .res-client{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:16px}
+    .res-metric{font-family:var(--font-head);font-size:2.6rem;font-weight:700;line-height:1;color:var(--blue)}
+    .res-card:nth-child(even) .res-metric{color:var(--orange)}
+    .res-desc{font-size:.82rem;color:var(--muted);margin-top:6px}
+    .res-bar{margin-top:18px;height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+    .res-fill{height:100%;border-radius:3px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+    .res-card:nth-child(even) .res-fill{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+
+    /* ── SERVICES ── */
+    #services-s{background:var(--surface)}
+    #services-s .eyebrow{color:var(--blue)}
+    .sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+    .sv-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:36px 30px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;transform-style:preserve-3d}
+    .sv-card:hover{transform:translateY(-4px);border-color:rgba(26,168,245,.3)}
+    .sv-card.feat{border-color:rgba(26,168,245,.4);box-shadow:0 0 40px rgba(26,168,245,.08)}
+    .sv-card.feat::after{content:'Most Popular';position:absolute;top:16px;right:16px;background:var(--blue);color:#fff;font-size:.68rem;font-family:var(--font-head);font-weight:700;padding:3px 12px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase}
+    .sv-tier{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-family:var(--font-head);margin-bottom:10px}
+    .sv-name{font-family:var(--font-head);font-size:1.4rem;font-weight:700;margin-bottom:8px;color:#fff}
+    .sv-price{font-size:.9rem;color:var(--muted);margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+    .sv-price strong{font-size:1.6rem;color:#fff;font-weight:700}
+    .sv-features{list-style:none;margin-bottom:24px}
+    .sv-features li{padding:7px 0;font-size:.875rem;color:var(--muted);display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(255,255,255,.03)}
+    .sv-features li::before{content:'—';color:var(--blue);font-size:.8rem;margin-top:2px;flex-shrink:0}
+    .sv-cta{display:block;text-align:center;text-decoration:none;padding:12px 24px;border-radius:6px;font-family:var(--font-head);font-weight:600;font-size:.88rem;transition:transform .2s}
+    .sv-card.feat .sv-cta{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,168,245,.35)}
+    .sv-card:not(.feat) .sv-cta{border:1px solid var(--border);color:rgba(255,255,255,.7)}
+    .sv-card:not(.feat) .sv-cta:hover{border-color:var(--blue);color:var(--blue)}
+
+    /* ── CLIENTS ── */
+    #clients-s{background:var(--bg);overflow:hidden}
+    #clients-s .eyebrow{color:var(--orange)}
+    .mq-wrap{overflow:hidden;margin-bottom:60px;position:relative}
+    .mq-wrap::before,.mq-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2}
+    .mq-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+    .mq-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+    .mq-track{display:flex;gap:56px;align-items:center;animation:marquee 30s linear infinite;width:max-content}
+    .mq-track:hover{animation-play-state:paused}
+    .mq-logo{height:22px;opacity:.2;filter:grayscale(1) brightness(3);transition:opacity .3s,filter .3s;flex-shrink:0}
+    .mq-logo:hover{opacity:.7;filter:grayscale(0) brightness(1)}
+    .mq-text{font-family:var(--font-head);font-size:.82rem;font-weight:600;color:rgba(255,255,255,.2);white-space:nowrap;letter-spacing:.04em;transition:color .3s}
+    .mq-text:hover{color:rgba(255,255,255,.6)}
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+    .testi-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;transition:transform .3s,border-color .3s}
+    .testi-card:hover{transform:translateY(-4px);border-color:rgba(26,168,245,.2)}
+    .t-stars{font-size:.78rem;margin-bottom:12px;color:var(--yellow)}
+    .t-text{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:18px;font-style:italic}
+    .t-auth{display:flex;align-items:center;gap:10px}
+    .t-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:.82rem;color:#fff;background:var(--blue)}
+    .testi-card:nth-child(2) .t-av{background:var(--orange)}
+    .testi-card:nth-child(3) .t-av{background:var(--green)}
+    .t-name{font-family:var(--font-head);font-size:.86rem;font-weight:600;color:#fff}
+    .t-role{font-size:.74rem;color:var(--muted)}
+
+    /* ── TEAM ── */
+    #team-s{background:var(--surface)}
+    #team-s .eyebrow{color:var(--green)}
+    .team-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1060px;margin:0 auto}
+    .team-c{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:40px 36px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+    .team-c:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .team-c::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .team-c:nth-child(1)::before{background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+    .team-c:nth-child(2)::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+    .av-wrap{position:relative;width:84px;height:84px;margin-bottom:20px}
+    .av-img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--border)}
+    .team-c:nth-child(1) .av-img{border-color:var(--blue)}
+    .team-c:nth-child(2) .av-img{border-color:var(--orange)}
+    .av-fb{width:84px;height:84px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1.4rem;color:#fff}
+    .team-c:nth-child(1) .av-fb{background:linear-gradient(135deg,var(--blue),#0d7fbf)}
+    .team-c:nth-child(2) .av-fb{background:linear-gradient(135deg,var(--orange),var(--yellow))}
+    .av-ring{position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed;animation:spin 12s linear infinite}
+    .team-c:nth-child(1) .av-ring{border-color:rgba(26,168,245,.3)}
+    .team-c:nth-child(2) .av-ring{border-color:rgba(247,153,28,.3);animation-direction:reverse}
+    .t-role-label{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-family:var(--font-head);font-weight:600;margin-bottom:6px}
+    .team-c:nth-child(1) .t-role-label{color:var(--blue)}
+    .team-c:nth-child(2) .t-role-label{color:var(--orange)}
+    .t-name-big{font-family:var(--font-head);font-size:1.7rem;font-weight:700;margin-bottom:14px;color:#fff}
+    .t-bio{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:20px}
+    .t-q{font-size:.87rem;color:#fff;font-style:italic;padding:14px 18px;border-radius:0 10px 10px 0;border-left:3px solid}
+    .team-c:nth-child(1) .t-q{border-left-color:var(--blue);background:rgba(26,168,245,.06)}
+    .team-c:nth-child(2) .t-q{border-left-color:var(--orange);background:rgba(247,153,28,.06)}
+
+    /* ── INDUSTRIES ── */
+    #ind-s{background:var(--bg);text-align:center}
+    #ind-s .eyebrow{color:var(--blue)}
+    .ind-cloud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:880px;margin:0 auto}
+    .ind-tag{background:transparent;border:1px solid var(--border);border-radius:4px;padding:8px 18px;font-family:var(--font-head);font-size:.85rem;color:var(--muted);transition:all .3s;cursor:none}
+    .ind-tag:hover{background:rgba(26,168,245,.08);border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+
+    /* ── CTA ── */
+    #cta-s{background:var(--surface);text-align:center;position:relative;overflow:hidden}
+    .cta-bg-s{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(26,168,245,.08) 0%,transparent 60%);pointer-events:none}
+    .cta-in{position:relative;z-index:1;max-width:680px;margin:0 auto}
+    #cta-s .eyebrow{color:var(--orange)}
+    .cta-sub-s{font-size:1.05rem;color:var(--muted);margin-bottom:40px;line-height:1.75}
+    .btn-orange{background:var(--orange);color:#fff;border:none;padding:15px 34px;border-radius:6px;font-family:var(--font-head);font-weight:600;font-size:.95rem;cursor:none;text-decoration:none;box-shadow:0 6px 24px rgba(247,153,28,.4);transition:transform .2s,box-shadow .3s;display:inline-block}
+    .btn-orange:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(247,153,28,.55)}
+
+    footer{background:#020810;padding:44px 5% 28px;border-top:1px solid rgba(26,168,245,.08)}
+    .foot-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+    .foot-logo img{height:26px}
+    .foot-copy{font-size:.78rem;color:rgba(255,255,255,.2)}
+    .foot-links{display:flex;gap:24px}
+    .foot-links a{font-size:.78rem;color:rgba(255,255,255,.25);text-decoration:none;transition:color .3s}
+    .foot-links a:hover{color:var(--blue)}
+
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @media(max-width:900px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.team-duo{grid-template-columns:1fr}.feat-grid{grid-template-columns:1fr}section{padding:80px 5%}#project-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}}
+    @media(max-width:600px){#project-grid{grid-template-columns:1fr;grid-template-rows:auto;padding-top:80px}}
+    [data-aos]{will-change:transform,opacity}
+  </style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-ring"></div>
+
+<nav id="nav3">
+  <div class="nav-logo"><a href="#"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></a></div>
+  <ul class="nav-links">
+    <li><a href="#features">What We Do</a></li><li><a href="#results-s">Results</a></li>
+    <li><a href="#services-s">Services</a></li><li><a href="#clients-s">Clients</a></li><li><a href="#team-s">Team</a></li>
+  </ul>
+  <a class="nav-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══ HERO / SCROLL-REVEAL ZONE ═══ -->
+<div id="reveal-wrap">
+  <div id="reveal-sticky">
+
+    <!-- LOGO VEIL — transparent WPC mark shapes (zooms in and dissolves) -->
+    <div id="logo-veil">
+      <svg class="veil-svg" viewBox="0 0 294 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Orange diagonal slash / -->
+        <line x1="28" y1="68" x2="52" y2="6" stroke="#F7991C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Green vertical rectangle -->
+        <rect x="68" y="8" width="18" height="58" rx="3" fill="none" stroke="#51B048" stroke-width="2" opacity="0.65"/>
+        <!-- White circle inside green rect -->
+        <circle cx="77" cy="37" r="8" fill="rgba(255,255,255,0.7)"/>
+        <!-- Yellow diagonal slash \ -->
+        <line x1="102" y1="6" x2="126" y2="68" stroke="#FDDB00" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- Blue circle outline -->
+        <circle cx="18" cy="60" r="10" stroke="#1AA8F5" stroke-width="2" fill="none" opacity="0.7"/>
+        <!-- Wordmark placeholder lines -->
+        <rect x="148" y="18" width="120" height="12" rx="3" fill="rgba(255,255,255,0.12)"/>
+        <rect x="148" y="38" width="80" height="10" rx="3" fill="rgba(255,255,255,0.08)"/>
+        <rect x="148" y="56" width="100" height="10" rx="3" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+
+    <!-- HERO TEXT (fades out during scroll) -->
+    <div id="hero-text">
+      <p class="hero-eyebrow visible">Marketechs™ — WordPress Agency Australia</p>
+      <h1 class="h1">WordPress Agency<br />for <em>Marketing Teams</em></h1>
+      <p class="hero-tagline">We help marketing teams move faster, execute better, and turn their website into a real growth engine.</p>
+      <div class="hero-cta-row">
+        <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-blue">Book a Free Strategy Session</a>
+        <a href="#results-s" class="btn-outline">View Our Results</a>
+      </div>
+    </div>
+
+    <!-- PROJECT GRID (revealed on scroll) -->
+    <div id="project-grid">
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">B2B / HR Tech</p><p class="proj-client">Flare HR</p><p class="proj-metric">+108%</p></div></div></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">Finance</p><p class="proj-client">Ironfish</p><p class="proj-metric">+100%</p></div></div></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">Retail / Furniture</p><p class="proj-client">Crown Furniture</p><p class="proj-metric">+145%</p></div></div></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">Retail / eCommerce</p><p class="proj-client">Gregory Jewellers</p><p class="proj-metric">+144%</p></div></div></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">Manufacturing</p><p class="proj-client">Tile Factory Outlet</p><p class="proj-metric">+75%</p></div></div></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-browser"><div class="proj-bar"><span class="proj-dot"></span><span class="proj-dot"></span><span class="proj-dot"></span></div>
+        <div class="proj-screen"><div class="proj-bg"></div><div class="proj-overlay"></div><div class="proj-info"><p class="proj-industry">Non-profit</p><p class="proj-client">Vision of Humanity</p><p class="proj-metric">1.7M</p></div></div></div>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><div class="scroll-line"></div></div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stat-cell"><div class="stat-n" data-count="1200">0</div><div class="stat-l">Projects Completed</div></div>
+  <div class="stat-cell"><div class="stat-n" data-count="12">0</div><div class="stat-l">Years Experience</div></div>
+  <div class="stat-cell"><div class="stat-n" data-count="100">0</div><div class="stat-l">5-Star Reviews</div></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="s-head container" data-aos="fade-up">
+    <p class="eyebrow">Why WP Creative</p>
+    <h2 class="s-title">Built to Drive<br />Marketing Results</h2>
+    <p class="s-sub">Most developers lack marketing expertise. Most marketing agencies can't execute. We're the bridge.</p>
+  </div>
+  <div class="feat-grid container">
+    <div class="feat-cell" data-aos="fade-up"><div class="feat-num">01</div><div class="feat-name">Marketechs™</div><div class="feat-desc">Not just developers, not just marketers. A rare blend of technical precision and commercial marketing vision in one team.</div></div>
+    <div class="feat-cell" data-aos="fade-up" data-aos-delay="80"><div class="feat-num">02</div><div class="feat-name">No Account Managers</div><div class="feat-desc">Direct access to senior developers. No briefing chains. Emergencies resolved within minutes, not days.</div></div>
+    <div class="feat-cell" data-aos="fade-up" data-aos-delay="160"><div class="feat-num">03</div><div class="feat-name">GrowthStack™ Framework</div><div class="feat-desc">We optimise before we rebuild. Our proprietary framework turns existing sites into growth engines without costly full rebuilds.</div></div>
+    <div class="feat-cell" data-aos="fade-up" data-aos-delay="240"><div class="feat-num">04</div><div class="feat-name">100% In-House Team</div><div class="feat-desc">Every developer, designer, and strategist is in-house. No outsourcing, no freelancers, no surprise handoffs.</div></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results-s">
+  <div class="s-head container" data-aos="fade-up"><p class="eyebrow">Case Studies</p><h2 class="s-title">Results That Move the Needle</h2><p class="s-sub">Real outcomes for real businesses. Every number is a story of growth built together.</p></div>
+  <div class="results-scroll container">
+    <div class="res-card" data-aos="fade-up"><div class="res-ind">B2B / HR Tech</div><div class="res-client">Flare HR</div><div class="res-metric">+108%</div><div class="res-desc">Traffic increase in 15 months</div><div class="res-bar"><div class="res-fill" data-width="78"></div></div></div>
+    <div class="res-card" data-aos="fade-up" data-aos-delay="60"><div class="res-ind">Finance</div><div class="res-client">Ironfish</div><div class="res-metric">+100%</div><div class="res-desc">Traffic growth in 6 months</div><div class="res-bar"><div class="res-fill" data-width="72"></div></div></div>
+    <div class="res-card" data-aos="fade-up" data-aos-delay="120"><div class="res-ind">Retail / Furniture</div><div class="res-client">Crown Furniture</div><div class="res-metric">+145%</div><div class="res-desc">User engagement increase</div><div class="res-bar"><div class="res-fill" data-width="88"></div></div></div>
+    <div class="res-card" data-aos="fade-up"><div class="res-ind">Retail / eCommerce</div><div class="res-client">Gregory Jewellers</div><div class="res-metric">+144%</div><div class="res-desc">Mobile speed increase</div><div class="res-bar"><div class="res-fill" data-width="87"></div></div></div>
+    <div class="res-card" data-aos="fade-up" data-aos-delay="60"><div class="res-ind">Manufacturing</div><div class="res-client">Tile Factory Outlet</div><div class="res-metric">+75%</div><div class="res-desc">Quote requests increase</div><div class="res-bar"><div class="res-fill" data-width="58"></div></div></div>
+    <div class="res-card" data-aos="fade-up" data-aos-delay="120"><div class="res-ind">Non-profit</div><div class="res-client">Vision of Humanity</div><div class="res-metric">1.7M</div><div class="res-desc">Annual visitors · 50k keywords</div><div class="res-bar"><div class="res-fill" data-width="95"></div></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services-s">
+  <div class="s-head container" data-aos="fade-up"><p class="eyebrow">Services & Pricing</p><h2 class="s-title">Choose Your Growth Plan</h2><p class="s-sub">From one-off builds to fully managed growth partnerships for marketing teams.</p></div>
+  <div class="sv-grid container">
+    <div class="sv-card" data-tilt data-tilt-max="5" data-aos="fade-up"><div class="sv-tier">One-off Build</div><div class="sv-name">Custom Website</div><div class="sv-price">From <strong>$15,000</strong></div><ul class="sv-features"><li>Discovery workshop + strategy</li><li>Conversion-focused UX/UI</li><li>WordPress development</li><li>Third-party integrations</li><li>SEO foundations + analytics</li><li>CMS training + handover</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="sv-cta">Get a Quote</a></div>
+    <div class="sv-card feat" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="100"><div class="sv-tier">Recurring · Monthly</div><div class="sv-name">Performance Plan</div><div class="sv-price"><strong>$5,500</strong> / month</div><ul class="sv-features"><li>Dedicated delivery team</li><li>Sprint-based execution</li><li>Core Web Vitals optimisation</li><li>CRO + behaviour analysis</li><li>Landing page optimisation</li><li>Technical SEO</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="sv-cta">Book a Strategy Call</a></div>
+    <div class="sv-card" data-tilt data-tilt-max="5" data-aos="fade-up" data-aos-delay="200"><div class="sv-tier">Enterprise · Monthly</div><div class="sv-name">Enterprise Plan</div><div class="sv-price"><strong>$9,900</strong> / month</div><ul class="sv-features"><li>Enterprise-grade resources</li><li>Weekly progress reviews</li><li>Quarterly business reviews</li><li>Advanced UX/UI execution</li><li>ERP/CRM integrations</li><li>Direct developer access</li></ul><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="sv-cta">Talk to Us</a></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients-s">
+  <div class="s-head container" data-aos="fade-up" style="text-align:center"><p class="eyebrow">Trusted By</p><h2 class="s-title">Brands That Trust Our Work</h2></div>
+  <div class="mq-wrap" data-aos="fade-up">
+    <div class="mq-track">
+      <span class="mq-text">University of Oxford</span><span class="mq-text">Deloitte Digital</span><span class="mq-text">Transport for NSW</span><span class="mq-text">UTS</span><span class="mq-text">UNSW</span><img class="mq-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" /><span class="mq-text">nib Eyecare</span><span class="mq-text">Bonds</span><span class="mq-text">Flare HR</span><span class="mq-text">Crown Furniture</span>
+      <span class="mq-text">University of Oxford</span><span class="mq-text">Deloitte Digital</span><span class="mq-text">Transport for NSW</span><span class="mq-text">UTS</span><span class="mq-text">UNSW</span><img class="mq-logo" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Quantium-logo-1.webp" alt="Quantium" loading="lazy" /><span class="mq-text">nib Eyecare</span><span class="mq-text">Bonds</span><span class="mq-text">Flare HR</span><span class="mq-text">Crown Furniture</span>
+    </div>
+  </div>
+  <div class="testi-grid container">
+    <div class="testi-card" data-tilt data-tilt-max="4" data-aos="fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"Hands down the best development agency we've worked with. They understand both technical and marketing sides like no one else."</p><div class="t-auth"><div class="t-av">SR</div><div><div class="t-name">Scott Roberts</div><div class="t-role">Studio Helm</div></div></div></div>
+    <div class="testi-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="100"><div class="t-stars">★★★★★</div><p class="t-text">"Excellent project managers. They feel like an extension of our team — responsive, proactive, and always on time."</p><div class="t-auth"><div class="t-av">MM</div><div><div class="t-name">Minsha Mueen</div><div class="t-role">Flare HR</div></div></div></div>
+    <div class="testi-card" data-tilt data-tilt-max="4" data-aos="fade-up" data-aos-delay="200"><div class="t-stars">★★★★★</div><p class="t-text">"Very cost effective with strong delivery capability. WP Creative consistently delivers quality work on time and within budget."</p><div class="t-auth"><div class="t-av">PW</div><div><div class="t-name">Pete Williams</div><div class="t-role">Deloitte Digital</div></div></div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team-s">
+  <div class="s-head container" data-aos="fade-up" style="text-align:center;margin-bottom:56px"><p class="eyebrow">The Founders</p><h2 class="s-title">The Minds Behind the Work</h2><p class="s-sub" style="margin:0 auto">Built to close the gap between marketing ambition and technical execution.</p></div>
+  <div class="team-duo">
+    <div class="team-c" data-tilt data-tilt-max="4" data-aos="fade-right">
+      <div class="av-wrap"><img class="av-img" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Nirmal-Gyanwali.jpg" alt="Nirmal Gyanwali" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="av-fb">NG</div><div class="av-ring"></div></div>
+      <div class="t-role-label">Founder & CEO</div><div class="t-name-big">Nirmal Gyanwali</div>
+      <p class="t-bio">16+ years turning websites into revenue machines. Nirmal built WP Creative from a one-man consultancy into Australia's most commercially-minded WordPress agency.</p>
+      <blockquote class="t-q">"Your website should be your best marketing asset, not a growth bottleneck."</blockquote>
+    </div>
+    <div class="team-c" data-tilt data-tilt-max="4" data-aos="fade-left">
+      <div class="av-wrap"><img class="av-img" src="https://wpcreative.com.au/wp-content/uploads/2022/08/Saba-Kafley.jpg" alt="Saba Kafley" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" /><div class="av-fb">SK</div><div class="av-ring"></div></div>
+      <div class="t-role-label">Co-founder & Account Director</div><div class="t-name-big">Saba Kafley</div>
+      <p class="t-bio">Nearly a decade in UX/UI and client delivery. Saba is the reason clients stay. Meticulous attention to detail and relentless focus on client success.</p>
+      <blockquote class="t-q">"Great delivery is about understanding what success looks like for each client."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="ind-s">
+  <div class="s-head container" data-aos="fade-up" style="text-align:center"><p class="eyebrow">Industries</p><h2 class="s-title">We Work Across Every Sector</h2></div>
+  <div class="ind-cloud" data-aos="fade-up" data-aos-delay="100">
+    <span class="ind-tag">Healthcare</span><span class="ind-tag">Finance</span><span class="ind-tag">Legal</span><span class="ind-tag">Education</span><span class="ind-tag">Retail & eCommerce</span><span class="ind-tag">Non-profit</span><span class="ind-tag">Travel</span><span class="ind-tag">Media & Publishing</span><span class="ind-tag">Manufacturing</span><span class="ind-tag">HR & B2B SaaS</span><span class="ind-tag">Hospitality</span><span class="ind-tag">Government</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-s">
+  <div class="cta-bg-s"></div>
+  <div class="cta-in">
+    <p class="eyebrow" data-aos="fade-up">Ready to Grow?</p>
+    <h2 class="s-title" data-aos="fade-up" data-aos-delay="80">Let's Turn Your Website<br />Into a Growth Engine</h2>
+    <p class="cta-sub-s" data-aos="fade-up" data-aos-delay="160">Book a free strategy session. No pitch decks. No fluff. Just a direct conversation about what's holding your website back.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap" data-aos="fade-up" data-aos-delay="240">
+      <a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener" class="btn-blue">Book a Free Strategy Session</a>
+      <a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener" class="btn-orange">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" /></div>
+    <div class="foot-copy">© 2025 WP Creative Pty Ltd. All rights reserved.</div>
+    <div class="foot-links"><a href="https://www.wpcreative.com.au/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Contact</a><a href="https://www.wpcreative.com.au/portfolio/" target="_blank" rel="noopener">Portfolio</a></div>
+  </div>
+</footer>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cursor'),rng=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function a(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cur.style.transform=`translate(${mx-5}px,${my-5}px)`;rng.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(a)})();
+window.addEventListener('scroll',()=>document.getElementById('nav3').classList.toggle('scrolled',scrollY>60));
+
+/* ═══ SCROLL ZOOM REVEAL ═══ */
+gsap.registerPlugin(ScrollTrigger);
+
+const veil = document.getElementById('logo-veil');
+const heroText = document.getElementById('hero-text');
+const scrollCue = document.querySelector('.scroll-cue');
+const projItems = document.querySelectorAll('.proj-item');
+const projGrid = document.getElementById('project-grid');
+
+ScrollTrigger.create({
+  trigger: '#reveal-wrap',
+  start: 'top top',
+  end: 'bottom bottom',
+  scrub: 1.4,
+  onUpdate(self) {
+    const p = self.progress;
+
+    // Hero text + scroll cue: fade out in first 15%
+    const textFade = Math.max(1 - p * 6.5, 0);
+    gsap.set(heroText, { opacity: textFade, y: -p * 60 });
+    gsap.set(scrollCue, { opacity: textFade * 0.4 });
+
+    // Logo veil: zooms out, fully invisible by 35%
+    const veilP = Math.max(Math.min(p / 0.35, 1), 0);
+    const veilEase = veilP < 0.5 ? 2*veilP*veilP : -1+(4-2*veilP)*veilP;
+    gsap.set(veil, {
+      scale: 1 + veilEase * 10,
+      opacity: Math.max(1 - veilP * 3, 0),
+      transformOrigin: 'center center'
+    });
+
+    // Project grid: all items appear together starting at 20%
+    const gridP = Math.max(Math.min((p - 0.18) / 0.35, 1), 0);
+    const gridE = gridP < 0.5 ? 2*gridP*gridP : -1+(4-2*gridP)*gridP;
+    gsap.set(projGrid, { opacity: gridE });
+    projItems.forEach(item => {
+      gsap.set(item, {
+        opacity: gridE,
+        scale: 0.88 + gridE * 0.12,
+        y: (1 - gridE) * 18
+      });
+    });
+  }
+});
+
+/* AOS */
+AOS.init({once:true,offset:70,duration:700,easing:'ease-out-cubic'});
+
+/* Stat counters */
+const ob=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=parseInt(el.dataset.count);let v=0;const s=t/55,id=setInterval(()=>{v+=s;if(v>=t){el.textContent=t+'+';clearInterval(id)}else el.textContent=Math.floor(v)+'+'},18);ob.unobserve(el)})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>ob.observe(el));
+
+/* Result progress bars */
+const po=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const f=e.target.querySelector('.res-fill');if(f)f.style.width=f.dataset.width+'%';po.unobserve(e.target)})},{threshold:.4});
+document.querySelectorAll('.res-card').forEach(c=>po.observe(c));
+
+/* Section title entrances */
+document.querySelectorAll('.s-title').forEach(el=>gsap.fromTo(el,{y:22,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+
+/* Industry tags */
+gsap.fromTo('.ind-tag',{y:14,opacity:0},{y:0,opacity:1,stagger:.05,duration:.45,ease:'power2.out',scrollTrigger:{trigger:'#ind-s',start:'top 85%',once:true}});
+</script>
+</body>
+</html>
