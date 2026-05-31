@@ -41,8 +41,8 @@
 
     /* ── CARDS GRID ── */
     .cards-section{padding:20px 5% 40px;position:relative}
-    .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1300px;margin:0 auto}
-    @media(max-width:1100px){.cards-grid{grid-template-columns:1fr 1fr}}
+    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto}
+    @media(max-width:1200px){.cards-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:700px){.cards-grid{grid-template-columns:1fr}}
 
     /* ── SITE CARD ── */
@@ -60,6 +60,16 @@
     .site-card.s2::after{background:linear-gradient(90deg,var(--orange),var(--green),var(--blue))}
     .site-card.s3{--glow-color:rgba(26,168,245,.12);background:#040d1c}
     .site-card.s3::after{background:linear-gradient(90deg,var(--blue),#4dc4ff)}
+    .site-card.s4{--glow-color:rgba(26,168,245,.1);background:#0E1C2A}
+    .site-card.s4::after{background:linear-gradient(90deg,var(--orange),var(--blue),var(--green))}
+    .site-card.s4 .card-num{color:var(--orange)}
+    .site-card.s4 .card-title{color:#fff}
+    .site-card.s4 .card-desc{color:rgba(232,241,250,.45)}
+    .site-card.s4 .ctag{background:rgba(247,153,28,.08);color:var(--orange);border:1px solid rgba(247,153,28,.18)}
+    .site-card.s4 .card-cta-btn{background:var(--orange);color:#fff;box-shadow:0 4px 16px rgba(247,153,28,.3)}
+    .site-card.s4 .cb-line{background:rgba(232,241,250,.1)}
+    .site-card.s4 .card-browser{background:rgba(232,241,250,.04);border-color:rgba(232,241,250,.08)}
+    .site-card.s4 .card-browser-bar{background:rgba(232,241,250,.05)}
 
     /* ── CARD PREVIEW (canvas + mini scene) ── */
     .card-preview{position:relative;height:170px;overflow:hidden}
@@ -120,20 +130,46 @@
 
 <header>
   <div class="h-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" style="background:#09102e;padding:5px 9px;border-radius:6px" /></div>
-  <span class="h-tagline">Showcase · Three Visions</span>
+  <span class="h-tagline">Showcase · Four Visions</span>
   <a class="h-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
 </header>
 
 <div class="intro">
   <p class="intro-label">WP Creative Design Showcase</p>
-  <h1 class="intro-title"><span class="t1">Three Visions.</span><br /><span class="t2">One Brand.</span></h1>
-  <p class="intro-sub">Three distinct site directions built for WP Creative — each with its own aesthetic, animation style, and visual language. Click any to explore.</p>
+  <h1 class="intro-title"><span class="t1">Four Visions.</span><br /><span class="t2">One Brand.</span></h1>
+  <p class="intro-sub">Four distinct site directions built for WP Creative — each with its own aesthetic, animation style, and visual language. Click any to explore.</p>
 </div>
 
 <div class="cards-section">
   <div class="cards-grid">
 
-    <!-- CARD 1 — Dark Universe -->
+    <!-- CARD 1 — Marketech Pro (featured first) -->
+    <a href="site4.html" class="site-card s4" id="card4">
+      <canvas class="card-canvas" id="cv4"></canvas>
+      <canvas class="particle-canvas" id="pcv4"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:72%;height:9px;background:linear-gradient(90deg,rgba(247,153,28,.8),rgba(81,176,72,.5),rgba(26,168,245,.5))"></div>
+            <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
+            <div class="cb-line" style="width:60%;height:5px"></div>
+            <div class="cb-line" style="width:46%;height:22px;background:linear-gradient(90deg,rgba(247,153,28,.85),rgba(26,168,245,.6));border-radius:6px;margin-top:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 01 · Featured</div>
+        <h2 class="card-title">Marketech Pro</h2>
+        <p class="card-desc">Full production site. Glowy wave hero, bento grid, scroll reveals, FAQ accordion, stat counters. Built with UI/UX Pro Max intelligence.</p>
+        <div class="card-tags">
+          <span class="ctag">Glowy Waves</span><span class="ctag">Bento Grid</span><span class="ctag">Brand Colours</span><span class="ctag">UI/UX Pro Max</span>
+        </div>
+        <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 2 — Dark Universe -->
     <a href="site1.html" class="site-card s1" id="card1">
       <canvas class="card-canvas" id="cv1"></canvas>
       <canvas class="particle-canvas" id="pcv1"></canvas>
@@ -149,7 +185,7 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 01</div>
+        <div class="card-num">Site 02</div>
         <h2 class="card-title">Dark Universe</h2>
         <p class="card-desc">Sci-fi immersive experience. Three.js nebula, neon gradients, glassmorphism cards, and cinematic particle animations.</p>
         <div class="card-tags">
@@ -159,7 +195,7 @@
       </div>
     </a>
 
-    <!-- CARD 2 — Light Particle -->
+    <!-- CARD 3 — Light Particle -->
     <a href="site2.html" class="site-card s2" id="card2">
       <canvas class="card-canvas" id="cv2"></canvas>
       <canvas class="particle-canvas" id="pcv2"></canvas>
@@ -175,7 +211,7 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 02</div>
+        <div class="card-num">Site 03</div>
         <h2 class="card-title">Light Particle</h2>
         <p class="card-desc">Brand-aligned light theme. Logo-colour particles form the WPC mark in real time. Clean, professional, true to wpcreative.com.au.</p>
         <div class="card-tags">
@@ -185,7 +221,7 @@
       </div>
     </a>
 
-    <!-- CARD 3 — Blue Professional -->
+    <!-- CARD 4 — Blue Professional -->
     <a href="site3.html" class="site-card s3" id="card3">
       <canvas class="card-canvas" id="cv3"></canvas>
       <canvas class="particle-canvas" id="pcv3"></canvas>
@@ -201,9 +237,9 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 03</div>
+        <div class="card-num">Site 04</div>
         <h2 class="card-title">Blue Professional</h2>
-        <p class="card-desc"> Logo veil zooms in on scroll to reveal best projects. Blue primary, cinematic.</p>
+        <p class="card-desc">Logo veil zooms in on scroll to reveal best projects. Blue primary, cinematic scroll-pinned animation.</p>
         <div class="card-tags">
           <span class="ctag">Blue Tone</span><span class="ctag">Scroll Reveal</span><span class="ctag">Editorial</span><span class="ctag">GSAP Pin</span>
         </div>
@@ -359,6 +395,11 @@ function initParticleCanvas(pcvId, cardId, colors) {
 initParticleCanvas('pcv1','card1',['#00d4ff','#7b2ff7','#ff2d78','#F7991C']);
 initParticleCanvas('pcv2','card2',['#F7991C','#51B048','#FDDB00','#1AA8F5']);
 initParticleCanvas('pcv3','card3',['#1AA8F5','#4DC4FF','#F7991C','#ffffff']);
+
+// Site 4 — dark navy, brand-colour mix
+initCardCanvas('cv4', '#0E1C2A',
+  ['rgba(247,153,28,1)','rgba(26,168,245,1)','rgba(81,176,72,1)','rgba(253,219,0,1)'], 2.2);
+initParticleCanvas('pcv4','card4',['#F7991C','#1AA8F5','#51B048','#FDDB00']);
 
 /* ── GSAP ENTRANCE ── */
 gsap.from('.intro-label', {opacity:0, y:12, duration:.6, delay:.15});

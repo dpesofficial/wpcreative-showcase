@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WP Creative — Full Site Mockup (Review)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0E1C2A;--bg2:#142233;--bg3:#1A2B3D;
+  --blue:#1AA8F5;--orange:#F7991C;--green:#51B048;--yellow:#FDDB00;
+  --text:#E8F1FA;--muted:rgba(232,241,250,.5);--muted2:rgba(232,241,250,.28);
+  --border:rgba(232,241,250,.08);--border-blue:rgba(26,168,245,.22);
+  --shadow:0 2px 16px rgba(0,0,0,.25);--shadow-md:0 6px 32px rgba(0,0,0,.35);
+  --head:'Space Grotesk',sans-serif;--body:'Plus Jakarta Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden}
+
+/* ── SECTION ANNOTATION ── */
+.ann{position:relative}
+.ann-tag{position:absolute;top:12px;right:16px;background:rgba(247,153,28,.1);border:1px solid rgba(247,153,28,.3);color:#c47a10;font-size:.6rem;font-family:var(--head);letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:4px;z-index:50;pointer-events:none}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;background:rgba(14,28,42,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo svg{width:130px;height:auto}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:rgba(232,241,250,.6);font-size:.85rem;font-family:var(--head);font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-phone{color:var(--muted);font-size:.82rem;font-family:var(--head)}
+.nav-cta{background:var(--orange);color:#fff;padding:10px 22px;border-radius:6px;font-family:var(--head);font-weight:700;font-size:.82rem;text-decoration:none;box-shadow:0 4px 14px rgba(247,153,28,.3)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden;background:var(--bg)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(26,168,245,.12) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 80% 70%,rgba(247,153,28,.08) 0%,transparent 60%)}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(26,168,245,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,168,245,.04) 1px,transparent 1px);background-size:56px 56px}
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,168,245,.07);border:1px solid rgba(26,168,245,.18);border-radius:50px;padding:7px 18px;font-size:.72rem;font-family:var(--head);color:var(--blue);letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px}
+.hero-dot{width:6px;height:6px;background:var(--blue);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+h1{font-family:var(--head);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;line-height:1.02;letter-spacing:-.04em;color:#ffffff;margin-bottom:20px}
+h1 em{font-style:normal;color:var(--blue)}
+h1 .o{color:var(--orange)}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--muted);max-width:520px;margin:0 auto 40px;line-height:1.7}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn-primary{background:var(--blue);color:#fff;padding:15px 36px;border-radius:7px;font-family:var(--head);font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 6px 24px rgba(26,168,245,.3)}
+.btn-secondary{background:rgba(232,241,250,.06);color:var(--text);border:1px solid rgba(232,241,250,.18);padding:15px 36px;border-radius:7px;font-family:var(--head);font-weight:500;font-size:.92rem;text-decoration:none}
+.hero-trust{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;font-family:var(--head)}
+.trust-stars{color:var(--yellow);font-size:.9rem;letter-spacing:1px}
+.hero-particle-hint{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:none}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);opacity:.25}50%{transform:translateY(-28px) scale(1.1);opacity:.55}}
+
+/* ── LOGO BAR ── */
+.logo-bar{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 5%}
+.logo-bar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.logo-bar-label{font-size:.65rem;color:var(--muted2);font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.logo-clients{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.client-name{font-family:var(--head);font-weight:700;font-size:.88rem;color:rgba(13,27,42,.22);letter-spacing:.04em}
+
+/* ── STATS ── */
+.stats{padding:72px 5%;background:var(--bg)}
+.stats-inner{max-width:1280px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.stat-cell{background:var(--bg2);padding:40px 28px;text-align:center;position:relative}
+.stat-cell::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:3px;border-radius:2px}
+.stat-cell:nth-child(1)::after{background:var(--blue)}
+.stat-cell:nth-child(2)::after{background:var(--orange)}
+.stat-cell:nth-child(3)::after{background:var(--green)}
+.stat-cell:nth-child(4)::after{background:var(--yellow)}
+.stat-n{font-family:var(--head);font-size:3rem;font-weight:700;line-height:1;margin-bottom:8px}
+.stat-l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:var(--head)}
+.stat-cell:nth-child(1) .stat-n{color:var(--blue)}
+.stat-cell:nth-child(2) .stat-n{color:var(--orange)}
+.stat-cell:nth-child(3) .stat-n{color:var(--green)}
+.stat-cell:nth-child(4) .stat-n{color:var(--yellow)}
+
+/* ── SECTION COMMON ── */
+section{padding:96px 5%}
+.sec-inner{max-width:1280px;margin:0 auto}
+.sec-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;font-family:var(--head);color:var(--blue);margin-bottom:12px}
+.sec-title{font-family:var(--head);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700;letter-spacing:-.025em;color:#ffffff;margin-bottom:16px;line-height:1.15}
+.sec-sub{font-size:1rem;color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:48px}
+.sec-title span{color:var(--blue)}
+.sec-title .o{color:var(--orange)}
+
+/* ── BENTO FEATURES ── */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.bento-card{border-radius:16px;padding:28px;background:var(--bg2);border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:box-shadow .25s,border-color .25s,transform .25s}
+.bento-card:hover{box-shadow:var(--shadow-md);border-color:var(--border-blue);transform:translateY(-2px)}
+.bento-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(26,168,245,.04) 0%,transparent 55%);pointer-events:none}
+.bc1{grid-column:span 5}
+.bc2{grid-column:span 7}
+.bc3{grid-column:span 4}
+.bc4{grid-column:span 4}
+.bc5{grid-column:span 4}
+.bento-num{font-size:3.5rem;font-weight:700;font-family:var(--head);opacity:.05;position:absolute;top:12px;right:20px;line-height:1;color:var(--text)}
+.bento-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px}
+.bento-card h3{font-family:var(--head);font-size:1.1rem;font-weight:700;color:#ffffff;margin-bottom:8px}
+.bento-card p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.bento-visual{height:130px;border-radius:10px;margin-top:20px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:.72rem;font-family:var(--head);letter-spacing:.08em}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sv-card{border-radius:16px;padding:36px;border:1px solid var(--border);background:var(--bg2);position:relative;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .25s,border-color .25s,transform .25s;cursor:pointer}
+.sv-card:hover{box-shadow:var(--shadow-md);border-color:var(--border-blue);transform:translateY(-2px)}
+.sv-card::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px 2px 0 0}
+.sv-card:nth-child(1)::after{background:var(--blue)}
+.sv-card:nth-child(2)::after{background:var(--orange)}
+.sv-card:nth-child(3)::after{background:var(--green)}
+.sv-card:nth-child(4)::after{background:var(--yellow)}
+.sv-num{font-size:3rem;font-weight:700;font-family:var(--head);opacity:.04;position:absolute;top:20px;right:24px;color:var(--text)}
+.sv-icon{width:44px;height:44px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.sv-icon svg{width:24px;height:24px}
+.sv-card h3{font-family:var(--head);font-size:1.25rem;font-weight:700;color:#ffffff;margin-bottom:10px}
+.sv-card p{font-size:.875rem;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.sv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sv-tag{font-size:.68rem;font-family:var(--head);padding:4px 11px;border-radius:4px;background:rgba(26,168,245,.07);color:var(--blue);border:1px solid rgba(26,168,245,.15)}
+
+/* ── RESULTS / PROJECTS ── */
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);box-shadow:var(--shadow);cursor:pointer;transition:box-shadow .25s,transform .25s}
+.proj-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.proj-img{height:180px;display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden}
+.proj-img-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.proj-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(4,13,28,.92) 0%,rgba(4,13,28,.15) 65%,transparent 100%)}
+.proj-img-content{position:relative;z-index:1}
+.proj-industry{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(77,196,255,.9);font-family:var(--head);margin-bottom:3px}
+.proj-name{font-family:var(--head);font-weight:700;font-size:1rem;color:#fff}
+.proj-body{padding:18px;background:var(--bg2)}
+.proj-metric{font-family:var(--head);font-size:1.8rem;font-weight:700;color:var(--green);margin-bottom:4px}
+.proj-desc{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative}
+.how-grid::before{content:'';position:absolute;top:32px;left:16.6%;right:16.6%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.2}
+.how-card{text-align:center;padding:32px 20px}
+.how-step{width:64px;height:64px;border-radius:50%;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:var(--head);font-weight:700;font-size:1.1rem;color:var(--blue);position:relative;z-index:1;background:var(--bg2)}
+.how-card h3{font-family:var(--head);font-size:1.1rem;font-weight:700;color:#ffffff;margin-bottom:10px}
+.how-card p{font-size:.875rem;color:var(--muted);line-height:1.65}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi-card{border-radius:14px;padding:28px;background:var(--bg2);border:1px solid var(--border);box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s;cursor:default}
+.testi-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.testi-stars{color:var(--yellow);font-size:.9rem;letter-spacing:2px;margin-bottom:14px}
+.testi-quote{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-person{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:rgba(26,168,245,.1);border:2px solid rgba(26,168,245,.2);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:.85rem;color:var(--blue)}
+.testi-name{font-family:var(--head);font-weight:600;font-size:.88rem;color:#ffffff}
+.testi-role{font-size:.75rem;color:var(--muted)}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;max-width:800px}
+.team-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);box-shadow:var(--shadow)}
+.team-img{height:260px;position:relative;overflow:hidden}
+.team-img-bg{position:absolute;inset:0;background-size:cover;background-position:center top}
+.team-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,42,.85) 0%,rgba(13,27,42,.1) 55%,transparent 100%)}
+.team-body{padding:24px;background:var(--bg2)}
+.team-name{font-family:var(--head);font-size:1.2rem;font-weight:700;color:#ffffff;margin-bottom:4px}
+.team-role{font-size:.78rem;color:var(--blue);font-family:var(--head);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.team-bio{font-size:.84rem;color:var(--muted);line-height:1.6}
+
+/* ── PRICING ── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{border-radius:16px;padding:32px;border:1px solid var(--border);background:var(--bg2);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.price-card.featured{border-color:var(--blue);box-shadow:0 8px 32px rgba(26,168,245,.15)}
+.price-badge{position:absolute;top:20px;right:20px;background:var(--blue);color:#fff;font-size:.65rem;font-family:var(--head);font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.06em}
+.price-plan{font-size:.68rem;color:var(--muted);font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.price-name{font-family:var(--head);font-size:1.3rem;font-weight:700;color:#ffffff;margin-bottom:16px}
+.price-amount{display:flex;align-items:flex-end;gap:4px;margin-bottom:6px}
+.price-dollar{font-family:var(--head);font-size:3rem;font-weight:700;line-height:1;color:var(--blue)}
+.price-period{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.price-divider{height:1px;background:var(--border);margin:20px 0}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-features li{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted)}
+.price-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.price-btn{display:block;text-align:center;padding:13px;border-radius:8px;font-family:var(--head);font-weight:700;font-size:.88rem;text-decoration:none}
+.price-btn.blue{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,168,245,.25)}
+.price-btn.outline{background:rgba(232,241,250,.05);border:1px solid rgba(232,241,250,.18);color:var(--text)}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:780px}
+.faq-item{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.faq-q{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.faq-q h4{font-family:var(--head);font-size:.95rem;font-weight:600;color:#ffffff}
+.faq-icon{color:var(--blue);font-size:1.2rem;font-weight:300}
+.faq-a{padding:0 24px 20px;font-size:.875rem;color:var(--muted);line-height:1.7}
+
+/* ── CTA SECTION ── */
+.cta-section{background:linear-gradient(135deg,rgba(26,168,245,.12) 0%,rgba(247,153,28,.08) 50%,rgba(81,176,72,.1) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:96px 5%;text-align:center}
+.cta-title{font-family:var(--head);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;letter-spacing:-.03em;color:#ffffff;margin-bottom:16px}
+.cta-sub{font-size:1rem;color:var(--muted);max-width:480px;margin:0 auto 36px;line-height:1.7}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--text);padding:64px 5% 32px}
+.footer-top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.45);line-height:1.7;margin-top:16px;max-width:280px}
+.footer-col h5{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-col ul li a{font-size:.84rem;color:rgba(255,255,255,.45);text-decoration:none}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:28px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:12px}
+.footer-badges{display:flex;gap:12px}
+.fbadge{font-size:.65rem;padding:4px 10px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:rgba(255,255,255,.3);font-family:var(--head);letter-spacing:.06em}
+
+/* ── REVIEW BANNER ── */
+.review-banner{background:rgba(247,153,28,.08);border-top:2px solid var(--orange);border-bottom:1px solid rgba(247,153,28,.2);padding:14px 5%;text-align:center;position:sticky;bottom:0;z-index:300}
+.review-banner p{font-size:.8rem;font-family:var(--head);color:rgba(255,255,255,.7)}
+.review-banner span{color:var(--orange);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- REVIEW BANNER -->
+<div class="review-banner">
+  <p>📋 <span>MOCKUP REVIEW</span> — This is a design preview only. No code has been built yet. Review each section and give feedback before build starts.</p>
+</div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 01 — Nav</div>
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="8" y1="38" x2="18" y2="6" stroke="#F7991C" stroke-width="4" stroke-linecap="round"/>
+        <rect x="24" y="6" width="9" height="32" rx="2" fill="#51B048"/>
+        <circle cx="28" cy="22" r="4" fill="rgba(255,255,255,0.6)"/>
+        <line x1="38" y1="6" x2="48" y2="38" stroke="#FDDB00" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="4" cy="34" r="5" stroke="#1AA8F5" stroke-width="2.5" fill="none"/>
+        <text x="60" y="30" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="18" fill="white">wp creative</text>
+      </svg>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">What We Do</a></li>
+      <li><a href="#">Results</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Clients</a></li>
+      <li><a href="#">Team</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-phone">1300 WP CREATIVE</span>
+      <a href="#" class="nav-cta">Book a Meeting</a>
+    </div>
+  </div>
+</nav>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 02 — Hero</div>
+<div class="hero">
+  <!-- Floating particles -->
+  <div class="hero-particle-hint">
+    <div class="particle" style="width:6px;height:6px;background:#1AA8F5;top:18%;left:12%;animation-delay:0s;animation-duration:7s"></div>
+    <div class="particle" style="width:4px;height:4px;background:#F7991C;top:35%;left:88%;animation-delay:1.5s;animation-duration:9s"></div>
+    <div class="particle" style="width:8px;height:8px;background:#51B048;top:65%;left:8%;animation-delay:3s;animation-duration:11s"></div>
+    <div class="particle" style="width:5px;height:5px;background:#FDDB00;top:75%;left:78%;animation-delay:.8s;animation-duration:8s"></div>
+    <div class="particle" style="width:3px;height:3px;background:#4DC4FF;top:25%;left:55%;animation-delay:2s;animation-duration:10s"></div>
+    <div class="particle" style="width:7px;height:7px;background:#F7991C;top:50%;left:20%;animation-delay:4s;animation-duration:12s"></div>
+    <!-- WPC logo mark watermark -->
+    <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(55vw,600px);height:auto;opacity:.025" viewBox="0 0 294 74" fill="none">
+      <line x1="28" y1="68" x2="52" y2="6" stroke="#F7991C" stroke-width="12"/>
+      <rect x="68" y="8" width="18" height="58" fill="#51B048"/>
+      <line x1="102" y1="6" x2="126" y2="68" stroke="#FDDB00" stroke-width="12"/>
+      <circle cx="18" cy="60" r="14" stroke="#1AA8F5" stroke-width="6" fill="none"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Marketechs™ — WordPress Agency Australia</div>
+    <h1>WordPress Agency<br>for <em>Marketing</em> <span class="o">Teams</span></h1>
+    <p class="hero-sub">We help marketing teams move faster, execute better, and turn their website into a real growth engine.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Book a Free Strategy Session</a>
+      <a href="#" class="btn-secondary">View Our Results →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-stars">★★★★★</span> 100+ Five-Star Reviews</div>
+      <div class="trust-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--yellow)"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 1,200+ Projects Delivered</div>
+      <div class="trust-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--yellow)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> 12+ Years Excellence</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ CLIENT LOGOS ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 03 — Clients Bar</div>
+<div class="logo-bar">
+  <div class="logo-bar-inner">
+    <span class="logo-bar-label">Trusted by</span>
+    <div class="logo-clients">
+      <span class="client-name">QUANTIUM</span>
+      <span class="client-name">NIB</span>
+      <span class="client-name">OXFORD</span>
+      <span class="client-name">IRONFISH</span>
+      <span class="client-name">FLARE HR</span>
+      <span class="client-name">CROWN FURNITURE</span>
+      <span class="client-name">VISION OF HUMANITY</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 04 — Stats</div>
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-n">1,200+</div>
+        <div class="stat-l">Projects Delivered</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">12+</div>
+        <div class="stat-l">Years of Excellence</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">100+</div>
+        <div class="stat-l">Five-Star Reviews</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n">98%</div>
+        <div class="stat-l">Client Retention Rate</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ WHAT WE DO / BENTO ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 05 — What We Do (Bento Grid)</div>
+<section>
+  <div class="sec-inner">
+    <div class="sec-label">What We Do</div>
+    <h2 class="sec-title">Not just a WordPress agency.<br><span>A growth partner.</span></h2>
+    <p class="sec-sub">We build, manage, and optimise WordPress websites that drive real business outcomes for marketing teams.</p>
+    <div class="bento">
+      <div class="bento-card bc1" style="border-color:rgba(26,168,245,.25);background:rgba(26,168,245,.06)">
+        <div class="bento-num">01</div>
+        <div class="bento-icon" style="background:rgba(26,168,245,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1AA8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10"/><path d="M12 8v4l3 3"/><path d="M16 2l4 4-4 4"/><path d="M20 2v8h-8"/></svg></div>
+        <h3>Strategy-First Builds</h3>
+        <p>Every website starts with a deep understanding of your marketing goals, audience, and conversion funnel — not just a brief.</p>
+        <div class="bento-visual">[ STRATEGY DIAGRAM ANIMATION ]</div>
+      </div>
+      <div class="bento-card bc2" style="border-color:rgba(247,153,28,.2);background:rgba(247,153,28,.04)">
+        <div class="bento-num">02</div>
+        <div class="bento-icon" style="background:rgba(247,153,28,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7991C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Results You Can Measure</h3>
+        <p>Our clients see an average of +144% increase in conversions. Every project is tracked against real business metrics, not vanity scores.</p>
+        <div class="bento-visual" style="background:rgba(247,153,28,.06);border-color:rgba(247,153,28,.15)">[ BAR CHART — +144% CONVERSION ]</div>
+      </div>
+      <div class="bento-card bc3" style="border-color:rgba(81,176,72,.2);background:rgba(81,176,72,.04)">
+        <div class="bento-num">03</div>
+        <div class="bento-icon" style="background:rgba(81,176,72,.15)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#51B048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Core Web Vitals</h3>
+        <p>Performance-first development. Every site scores green on PageSpeed and Core Web Vitals.</p>
+      </div>
+      <div class="bento-card bc4" style="border-color:rgba(253,219,0,.15);background:rgba(253,219,0,.03)">
+        <div class="bento-num">04</div>
+        <div class="bento-icon" style="background:rgba(253,219,0,.12)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDDB00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Managed & Secure</h3>
+        <p>24/7 uptime monitoring, security patches, and monthly reporting included in every care plan.</p>
+      </div>
+      <div class="bento-card bc5" style="border-color:rgba(77,196,255,.2);background:rgba(77,196,255,.03)">
+        <div class="bento-num">05</div>
+        <div class="bento-icon" style="background:rgba(77,196,255,.12)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1AA8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Dedicated Team</h3>
+        <p>A consistent team that knows your brand, your stack, and your goals — not a revolving door of freelancers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 06 — Services</div>
+<section style="background:var(--navy2)">
+  <div class="sec-inner">
+    <div class="sec-label">Our Services</div>
+    <h2 class="sec-title">Everything your website needs.<br><span class="o">Nothing it doesn't.</span></h2>
+    <p class="sec-sub">From fresh builds to ongoing management — we cover the full WordPress lifecycle.</p>
+    <div class="services-grid">
+      <div class="sv-card">
+        <div class="sv-num">01</div>
+        <div class="sv-icon" style="background:rgba(26,168,245,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1AA8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>WordPress Website Design & Build</h3>
+        <p>Custom-designed, conversion-optimised WordPress websites built for speed, SEO, and scalability. From landing pages to enterprise platforms.</p>
+        <div class="sv-tags">
+          <span class="sv-tag">Custom Design</span>
+          <span class="sv-tag">CRO</span>
+          <span class="sv-tag">SEO-Ready</span>
+          <span class="sv-tag">Mobile-First</span>
+        </div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">02</div>
+        <div class="sv-icon" style="background:rgba(247,153,28,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7991C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>WordPress Management & Care Plans</h3>
+        <p>Monthly retainer plans that keep your site fast, secure, and always improving. Dedicated team. No support tickets. Just results.</p>
+        <div class="sv-tags">
+          <span class="sv-tag" style="color:var(--orange);background:rgba(247,153,28,.08);border-color:rgba(247,153,28,.2)">Recurring Revenue</span>
+          <span class="sv-tag">24/7 Monitoring</span>
+          <span class="sv-tag">Core Updates</span>
+        </div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">03</div>
+        <div class="sv-icon" style="background:rgba(81,176,72,.12)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#51B048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h3>WooCommerce & eCommerce</h3>
+        <p>High-converting WooCommerce stores built for growth. Payment integrations, product catalogues, checkout optimisation and more.</p>
+        <div class="sv-tags">
+          <span class="sv-tag" style="color:var(--green);background:rgba(81,176,72,.08);border-color:rgba(81,176,72,.2)">WooCommerce</span>
+          <span class="sv-tag">Payments</span>
+          <span class="sv-tag">Checkout Optimisation</span>
+        </div>
+      </div>
+      <div class="sv-card">
+        <div class="sv-num">04</div>
+        <div class="sv-icon" style="background:rgba(253,219,0,.1)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FDDB00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Industry-Specific Solutions</h3>
+        <p>Deep expertise across B2B, finance, healthcare, legal, professional services, and eCommerce — we know the compliance requirements and conversion patterns.</p>
+        <div class="sv-tags">
+          <span class="sv-tag">B2B</span>
+          <span class="sv-tag">Finance</span>
+          <span class="sv-tag">Healthcare</span>
+          <span class="sv-tag">Legal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ RESULTS ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 07 — Results / Case Studies</div>
+<section>
+  <div class="sec-inner">
+    <div class="sec-label">Client Results</div>
+    <h2 class="sec-title">Real numbers. Real clients.<br><span>Real growth.</span></h2>
+    <p class="sec-sub">We don't measure success in deliverables. We measure it in your revenue, traffic, and conversion rates.</p>
+    <div class="results-grid">
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#0a2010,#134d20,#1a7d35);background-image:url(https://wpcreative.com.au/wp-content/uploads/2024/12/Mask-group-5.jpg);background-size:cover"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">Retail / Furniture</div>
+            <div class="proj-name">Crown Furniture</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">+145%</div>
+          <div class="proj-desc">Conversion rate increase after full WooCommerce rebuild and checkout optimisation.</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#0f2040,#1a3a6e,#0f6ebf);background-image:url(https://wpcreative.com.au/wp-content/uploads/2025/02/header2.png);background-size:cover"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">Retail / eCommerce</div>
+            <div class="proj-name">Gregory Jewellers</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">+144%</div>
+          <div class="proj-desc">Revenue increase following custom WordPress build with advanced product filtering.</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#100520,#28104a,#4a1e82);background-image:url(https://wpcreative.com.au/wp-content/uploads/2024/12/Mask-group-6.jpg);background-size:cover"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">B2B / HR Tech</div>
+            <div class="proj-name">Flare HR</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">+108%</div>
+          <div class="proj-desc">Lead generation improvement after redesign and CRO-focused landing pages.</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#0a1a3a,#0d3a7a,#1055c0)"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">Finance</div>
+            <div class="proj-name">Ironfish</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">+100%</div>
+          <div class="proj-desc">Organic traffic doubled within 6 months of technical SEO and site rebuild.</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#051520,#0d3a56,#155e82);background-image:url(https://wpcreative.com.au/wp-content/uploads/2021/06/theoptical.png);background-size:cover"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">Healthcare / Optical</div>
+            <div class="proj-name">The Optical Co</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">+75%</div>
+          <div class="proj-desc">Online appointment bookings increased after UX redesign and mobile optimisation.</div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-img">
+          <div class="proj-img-bg" style="background:linear-gradient(135deg,#0a1a08,#1a4010,#256b1a)"></div>
+          <div class="proj-img-overlay"></div>
+          <div class="proj-img-content">
+            <div class="proj-industry">Non-Profit</div>
+            <div class="proj-name">Vision of Humanity</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-metric">1.7M</div>
+          <div class="proj-desc">Annual site visitors after full platform migration and performance optimisation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 08 — How It Works</div>
+<section style="background:var(--navy2)">
+  <div class="sec-inner">
+    <div class="sec-label">Our Process</div>
+    <h2 class="sec-title">Simple. Structured. <span>No surprises.</span></h2>
+    <p class="sec-sub">A proven three-step process that gets your project delivered on time, on brief, and on budget.</p>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step">01</div>
+        <h3>Discovery & Strategy</h3>
+        <p>We analyse your business, your audience, your competitors, and your existing site. Then we build a scope that solves the right problems.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step">02</div>
+        <h3>Design & Build</h3>
+        <p>Custom design, sprint-based development, and weekly updates. You see progress every step of the way — no black box delivery.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step">03</div>
+        <h3>Launch & Grow</h3>
+        <p>After launch, we stay on to manage, optimise, and improve your site every month. We treat your site like our own.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 09 — Testimonials</div>
+<section>
+  <div class="sec-inner">
+    <div class="sec-label">What Clients Say</div>
+    <h2 class="sec-title">100+ five-star reviews.<br><span>Here's why.</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"WP Creative completely transformed our digital presence. The team understood our marketing goals from day one and delivered a site that actually converts."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">JM</div>
+          <div>
+            <div class="testi-name">Jane Mitchell</div>
+            <div class="testi-role">Head of Marketing, Ironfish</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Incredible attention to detail and a real understanding of what drives eCommerce conversions. Our revenue doubled within six months of the relaunch."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">TC</div>
+          <div>
+            <div class="testi-name">Tom Clarke</div>
+            <div class="testi-role">CEO, Crown Furniture</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The care plan gives us total peace of mind. Our site is always fast, always secure, and the monthly reports actually tell us something useful."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-name">Sarah Reynolds</div>
+            <div class="testi-role">Marketing Manager, Flare HR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 10 — Care Plans / Pricing</div>
+<section style="background:var(--navy2)">
+  <div class="sec-inner">
+    <div class="sec-label">Care Plans</div>
+    <h2 class="sec-title">Predictable investment.<br><span>Compounding results.</span></h2>
+    <p class="sec-sub">Monthly retainer plans that keep your site performing, secure, and growing — every single month.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-plan">Recurring · Monthly</div>
+        <div class="price-name">Essential Plan</div>
+        <div class="price-amount"><span class="price-dollar">$1,500</span></div>
+        <div class="price-period">/ month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>WordPress core updates</li>
+          <li>Plugin & theme updates</li>
+          <li>Security monitoring</li>
+          <li>Monthly performance report</li>
+          <li>2 hours content updates</li>
+        </ul>
+        <a href="#" class="price-btn outline">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">MOST POPULAR</div>
+        <div class="price-plan">Recurring · Monthly</div>
+        <div class="price-name">Performance Plan</div>
+        <div class="price-amount"><span class="price-dollar">$5,500</span></div>
+        <div class="price-period">/ month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Dedicated delivery team</li>
+          <li>Sprint-based execution</li>
+          <li>Core Web Vitals optimisation</li>
+          <li>CRO + behaviour analysis</li>
+          <li>Landing page optimisation</li>
+          <li>Technical SEO</li>
+        </ul>
+        <a href="#" class="price-btn blue">Book a Strategy Call</a>
+      </div>
+      <div class="price-card">
+        <div class="price-plan">Enterprise · Monthly</div>
+        <div class="price-name">Enterprise Plan</div>
+        <div class="price-amount"><span class="price-dollar">$9,900</span></div>
+        <div class="price-period">/ month</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li>Priority dedicated team</li>
+          <li>Full-stack development</li>
+          <li>Advanced CRO programme</li>
+          <li>Weekly strategy calls</li>
+          <li>A/B testing</li>
+          <li>Custom integrations</li>
+        </ul>
+        <a href="#" class="price-btn outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ TEAM ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 11 — Team (Nirmal & Saba)</div>
+<section>
+  <div class="sec-inner">
+    <div class="sec-label">The Founders</div>
+    <h2 class="sec-title">Built by marketers.<br><span>Run by operators.</span></h2>
+    <p class="sec-sub" style="margin-bottom:40px">Two founders who've spent 12 years obsessing over what actually drives growth through WordPress.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img">
+          <div class="team-img-bg" style="background:linear-gradient(135deg,#071428,#0d2a56,#1A8FD1)"></div>
+          <div class="team-img-overlay"></div>
+          <div style="position:absolute;bottom:16px;left:20px;z-index:2">
+            <div style="font-family:var(--head);font-size:1.8rem;font-weight:700;color:rgba(26,168,245,.15)">NG</div>
+          </div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Nirmal Gyanwali</div>
+          <div class="team-role">Founder & CEO</div>
+          <p class="team-bio">12+ years turning WordPress into a revenue engine for marketing teams. Nirmal leads strategy, growth, and the vision for WP Creative's Marketechs™ framework.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-img">
+          <div class="team-img-bg" style="background:linear-gradient(135deg,#071428,#1a2a10,#2a6020)"></div>
+          <div class="team-img-overlay"></div>
+          <div style="position:absolute;bottom:16px;left:20px;z-index:2">
+            <div style="font-family:var(--head);font-size:1.8rem;font-weight:700;color:rgba(81,176,72,.2)">SG</div>
+          </div>
+        </div>
+        <div class="team-body">
+          <div class="team-name">Saba</div>
+          <div class="team-role">Co-Founder — Operations & Delivery</div>
+          <p class="team-bio">The operational backbone of WP Creative. Saba ensures every project is delivered on time, every client is looked after, and every team member has what they need to succeed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 12 — FAQ</div>
+<section style="background:var(--navy2)">
+  <div class="sec-inner">
+    <div class="sec-label">FAQ</div>
+    <h2 class="sec-title">Common <span>questions.</span></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><h4>How long does a WordPress website build take?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-a">Most projects are delivered in 6–10 weeks depending on scope. We'll give you a clear timeline in your strategy session.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>What's included in a care plan?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-a">All plans include updates, security monitoring, and monthly reporting. Performance and Enterprise plans include CRO, SEO, and dedicated sprint capacity.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Do you work with existing WordPress sites?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes. We take on redesigns, migrations, and ongoing management for existing WordPress sites — not just new builds.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>Which industries do you specialise in?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-a">We have deep experience in B2B, finance, healthcare, legal, professional services, retail, and eCommerce — across Australia and internationally.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><h4>What makes WP Creative different from other agencies?</h4><span class="faq-icon">+</span></div>
+        <div class="faq-a">Our Marketechs™ approach means we think commercially first. Every decision is tied to revenue, pipeline, and retention — not just design preferences.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════ CTA ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 13 — CTA</div>
+<div class="cta-section">
+  <div class="sec-inner" style="text-align:center">
+    <div class="sec-label" style="justify-content:center;text-align:center">Ready to grow?</div>
+    <h2 class="cta-title">Your website should be your<br><em style="font-style:normal;color:var(--blue)">best salesperson.</em></h2>
+    <p class="cta-sub">Book a free 30-minute strategy session. We'll audit your current site and show you exactly what's holding back your growth.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary" style="background:var(--orange);box-shadow:0 6px 28px rgba(247,153,28,.4)">Book a Free Strategy Session</a>
+      <a href="#" class="btn-secondary">View Our Work →</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="ann"><div class="ann-tag">Section 14 — Footer</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <svg viewBox="0 0 160 36" fill="none" width="140">
+        <line x1="6" y1="32" x2="15" y2="4" stroke="#F7991C" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="20" y="4" width="8" height="28" rx="2" fill="#51B048"/>
+        <circle cx="24" cy="18" r="3.5" fill="rgba(255,255,255,.5)"/>
+        <line x1="33" y1="4" x2="42" y2="32" stroke="#FDDB00" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="3" cy="28" r="4" stroke="#1AA8F5" stroke-width="2" fill="none"/>
+        <text x="52" y="26" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="16" fill="white">wp creative</text>
+      </svg>
+      <p>WordPress Agency for Marketing Teams. Building sites that grow your business — since 2012.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Website Design</a></li>
+        <li><a href="#">WordPress Management</a></li>
+        <li><a href="#">WooCommerce</a></li>
+        <li><a href="#">SEO & CRO</a></li>
+        <li><a href="#">Care Plans</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Book a Meeting</a></li>
+        <li><a href="#">hello@wpcreative.com.au</a></li>
+        <li><a href="#">1300 WP CREATIVE</a></li>
+        <li><a href="#">Sydney, Australia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 WP Creative Pty Ltd. All rights reserved.</span>
+    <div class="footer-badges">
+      <span class="fbadge">WORDPRESS VIP PARTNER</span>
+      <span class="fbadge">GOOGLE PARTNER</span>
+      <span class="fbadge">ISO CERTIFIED</span>
+    </div>
+    <span>Privacy Policy · Terms</span>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
