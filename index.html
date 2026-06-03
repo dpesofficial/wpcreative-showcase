@@ -41,9 +41,10 @@
 
     /* ── CARDS GRID ── */
     .cards-section{padding:20px 5% 40px;position:relative}
-    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1440px;margin:0 auto}
-    @media(max-width:1200px){.cards-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:700px){.cards-grid{grid-template-columns:1fr}}
+    .cards-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;max-width:1700px;margin:0 auto}
+    @media(max-width:1400px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:900px){.cards-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.cards-grid{grid-template-columns:1fr}}
 
     /* ── SITE CARD ── */
     .site-card{border-radius:20px;overflow:hidden;position:relative;cursor:none;transition:transform .4s cubic-bezier(.175,.885,.32,1.275);display:block;text-decoration:none;border:1px solid rgba(255,255,255,.07)}
@@ -70,6 +71,17 @@
     .site-card.s4 .cb-line{background:rgba(232,241,250,.1)}
     .site-card.s4 .card-browser{background:rgba(232,241,250,.04);border-color:rgba(232,241,250,.08)}
     .site-card.s4 .card-browser-bar{background:rgba(232,241,250,.05)}
+
+    .site-card.s5{--glow-color:rgba(81,176,72,.1);background:#0A1520}
+    .site-card.s5::after{background:linear-gradient(90deg,var(--green),var(--blue),var(--orange))}
+    .site-card.s5 .card-num{color:var(--green)}
+    .site-card.s5 .card-title{color:#fff}
+    .site-card.s5 .card-desc{color:rgba(232,241,250,.45)}
+    .site-card.s5 .ctag{background:rgba(81,176,72,.08);color:var(--green);border:1px solid rgba(81,176,72,.18)}
+    .site-card.s5 .card-cta-btn{background:var(--green);color:#fff;box-shadow:0 4px 16px rgba(81,176,72,.3)}
+    .site-card.s5 .cb-line{background:rgba(232,241,250,.1)}
+    .site-card.s5 .card-browser{background:rgba(232,241,250,.04);border-color:rgba(232,241,250,.08)}
+    .site-card.s5 .card-browser-bar{background:rgba(232,241,250,.05)}
 
     /* ── CARD PREVIEW (canvas + mini scene) ── */
     .card-preview{position:relative;height:170px;overflow:hidden}
@@ -130,13 +142,13 @@
 
 <header>
   <div class="h-logo"><img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" style="background:#09102e;padding:5px 9px;border-radius:6px" /></div>
-  <span class="h-tagline">Showcase · Four Visions</span>
+  <span class="h-tagline">Showcase · Five Visions</span>
   <a class="h-cta" href="https://www.wpcreative.com.au/contact/" target="_blank" rel="noopener">Book a Meeting</a>
 </header>
 
 <div class="intro">
   <p class="intro-label">WP Creative Design Showcase</p>
-  <h1 class="intro-title"><span class="t1">Four Visions.</span><br /><span class="t2">One Brand.</span></h1>
+  <h1 class="intro-title"><span class="t1">Five Visions.</span><br /><span class="t2">One Brand.</span></h1>
   <p class="intro-sub">Four distinct site directions built for WP Creative — each with its own aesthetic, animation style, and visual language. Click any to explore.</p>
 </div>
 
@@ -244,6 +256,32 @@
           <span class="ctag">Blue Tone</span><span class="ctag">Scroll Reveal</span><span class="ctag">Editorial</span><span class="ctag">GSAP Pin</span>
         </div>
         <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 5 — Next.js + Framer Motion -->
+    <a href="http://localhost:3334" target="_blank" rel="noopener" class="site-card s5" id="card5">
+      <canvas class="card-canvas" id="cv5"></canvas>
+      <canvas class="particle-canvas" id="pcv5"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:68%;height:9px;background:linear-gradient(90deg,rgba(81,176,72,.8),rgba(26,168,245,.5),rgba(247,153,28,.5))"></div>
+            <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
+            <div class="cb-line" style="width:55%;height:5px"></div>
+            <div class="cb-line" style="width:44%;height:22px;background:linear-gradient(90deg,rgba(81,176,72,.9),rgba(26,168,245,.6));border-radius:6px;margin-top:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 05 · Next.js</div>
+        <h2 class="card-title">Framer Pro</h2>
+        <p class="card-desc">Built with Next.js 16, Framer Motion & Tailwind. Real 21st.dev-style glowy waves, animated bento grid, spring-physics nav. Run locally on port 3334.</p>
+        <div class="card-tags">
+          <span class="ctag">Next.js</span><span class="ctag">Framer Motion</span><span class="ctag">TypeScript</span><span class="ctag">Tailwind</span>
+        </div>
+        <span class="card-cta-btn">Open App <span class="arrow">→</span></span>
       </div>
     </a>
 
@@ -400,6 +438,10 @@ initParticleCanvas('pcv3','card3',['#1AA8F5','#4DC4FF','#F7991C','#ffffff']);
 initCardCanvas('cv4', '#0E1C2A',
   ['rgba(247,153,28,1)','rgba(26,168,245,1)','rgba(81,176,72,1)','rgba(253,219,0,1)'], 2.2);
 initParticleCanvas('pcv4','card4',['#F7991C','#1AA8F5','#51B048','#FDDB00']);
+
+initCardCanvas('cv5', '#0A1520',
+  ['rgba(81,176,72,1)','rgba(26,168,245,1)','rgba(247,153,28,1)','rgba(253,219,0,1)'], 2.2);
+initParticleCanvas('pcv5','card5',['#51B048','#1AA8F5','#F7991C','#FDDB00']);
 
 /* ── GSAP ENTRANCE ── */
 gsap.from('.intro-label', {opacity:0, y:12, duration:.6, delay:.15});

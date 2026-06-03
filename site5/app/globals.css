@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-orange: #F7991C;
+  --color-brand-green: #51B048;
+  --color-brand-yellow: #FDDB00;
+  --color-brand-blue: #1AA8F5;
+  --color-bg: #0E1C2A;
+  --color-bg2: #142233;
+  --color-bg3: #1A2B3D;
+  --color-border: rgba(255,255,255,0.08);
+}
+
+:root {
+  --background: #0E1C2A;
+  --foreground: #E8EDF3;
+  --brand-orange: #F7991C;
+  --brand-green: #51B048;
+  --brand-yellow: #FDDB00;
+  --brand-blue: #1AA8F5;
+  --bg: #0E1C2A;
+  --bg2: #142233;
+  --bg3: #1A2B3D;
+  --border: rgba(255,255,255,0.08);
+  --text-muted: #7A8FA6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--foreground);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+::selection {
+  background: rgba(247, 153, 28, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(247,153,28,0.4);
+  border-radius: 3px;
+}
