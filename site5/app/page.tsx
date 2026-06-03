@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/navbar";
-import { GlowyWavesHero } from "@/components/glowy-waves-hero";
+import { WPCHero } from "@/components/wpc-hero";
 import { LogoBar } from "@/components/sections/logo-bar";
 import { BentoGrid } from "@/components/sections/bento-grid";
 import { Services } from "@/components/sections/services";
@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <main>
       <Navbar />
-      <GlowyWavesHero />
+      <WPCHero />
       <LogoBar />
       <BentoGrid />
       <Services />

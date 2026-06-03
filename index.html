@@ -12,7 +12,7 @@
     :root{
       --bg:#06080f;--surface:#0b0f1a;
       --orange:#F7991C;--green:#51B048;--yellow:#FDDB00;--blue:#1AA8F5;
-      --cyan:#00d4ff;--purple:#7b2ff7;
+      --cyan:#1AA8F5;--purple:#51B048;
       --text:#ffffff;--muted:rgba(255,255,255,.45);
       --font-head:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
     }
@@ -55,8 +55,8 @@
     /* top accent line */
     .site-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;z-index:5;transition:opacity .3s;opacity:0}
     .site-card:hover::after{opacity:1}
-    .site-card.s1{--glow-color:rgba(0,212,255,.12);background:#08090e}
-    .site-card.s1::after{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+    .site-card.s1{--glow-color:rgba(26,168,245,.12);background:#08090e}
+    .site-card.s1::after{background:linear-gradient(90deg,var(--blue),var(--green),var(--orange))}
     .site-card.s2{--glow-color:rgba(247,153,28,.1);background:#fafbfc}
     .site-card.s2::after{background:linear-gradient(90deg,var(--orange),var(--green),var(--blue))}
     .site-card.s3{--glow-color:rgba(26,168,245,.12);background:#040d1c}
@@ -112,11 +112,11 @@
     .site-card.s3 .card-desc{color:rgba(255,255,255,.45)}
     .card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
     .ctag{font-size:.7rem;font-family:var(--font-head);padding:4px 10px;border-radius:4px;letter-spacing:.04em}
-    .site-card.s1 .ctag{background:rgba(0,212,255,.08);color:var(--cyan);border:1px solid rgba(0,212,255,.15)}
+    .site-card.s1 .ctag{background:rgba(26,168,245,.08);color:var(--cyan);border:1px solid rgba(26,168,245,.15)}
     .site-card.s2 .ctag{background:rgba(247,153,28,.08);color:var(--orange);border:1px solid rgba(247,153,28,.2)}
     .site-card.s3 .ctag{background:rgba(26,168,245,.08);color:var(--blue);border:1px solid rgba(26,168,245,.15)}
     .card-cta-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:600;font-size:.88rem;padding:11px 22px;border-radius:8px;transition:transform .2s,box-shadow .3s}
-    .site-card.s1 .card-cta-btn{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;box-shadow:0 4px 16px rgba(0,212,255,.25)}
+    .site-card.s1 .card-cta-btn{background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;box-shadow:0 4px 16px rgba(26,168,245,.25)}
     .site-card.s2 .card-cta-btn{background:var(--orange);color:#fff;box-shadow:0 4px 16px rgba(247,153,28,.3)}
     .site-card.s3 .card-cta-btn{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(26,168,245,.3)}
     .site-card:hover .card-cta-btn{transform:translateX(4px)}
@@ -155,7 +155,33 @@
 <div class="cards-section">
   <div class="cards-grid">
 
-    <!-- CARD 1 — Marketech Pro (featured first) -->
+    <!-- CARD 1 — Next.js · Framer Motion (FEATURED, live on Vercel) -->
+    <a href="https://site5-eight.vercel.app" target="_blank" rel="noopener" class="site-card s5" id="card5">
+      <canvas class="card-canvas" id="cv5"></canvas>
+      <canvas class="particle-canvas" id="pcv5"></canvas>
+      <div class="card-preview">
+        <div class="card-browser">
+          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
+          <div class="card-browser-content">
+            <div class="cb-line" style="width:68%;height:9px;background:linear-gradient(90deg,rgba(81,176,72,.9),rgba(26,168,245,.6),rgba(247,153,28,.6))"></div>
+            <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
+            <div class="cb-line" style="width:55%;height:5px"></div>
+            <div class="cb-line" style="width:44%;height:22px;background:linear-gradient(90deg,rgba(81,176,72,.9),rgba(26,168,245,.6));border-radius:6px;margin-top:4px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="card-num">Site 01 · Live on Vercel</div>
+        <h2 class="card-title">Framer Pro</h2>
+        <p class="card-desc">Next.js 16 + Framer Motion + 21st.dev real glowy waves canvas. Spring-physics nav, animated bento grid, full TypeScript. Deployed on Vercel.</p>
+        <div class="card-tags">
+          <span class="ctag">Next.js</span><span class="ctag">Framer Motion</span><span class="ctag">21st.dev</span><span class="ctag">Vercel</span>
+        </div>
+        <span class="card-cta-btn">View Live <span class="arrow">↗</span></span>
+      </div>
+    </a>
+
+    <!-- CARD 2 — Marketech Pro (vanilla) -->
     <a href="site4.html" class="site-card s4" id="card4">
       <canvas class="card-canvas" id="cv4"></canvas>
       <canvas class="particle-canvas" id="pcv4"></canvas>
@@ -171,17 +197,17 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 01 · Featured</div>
+        <div class="card-num">Site 02 · Vanilla</div>
         <h2 class="card-title">Marketech Pro</h2>
-        <p class="card-desc">Full production site. Glowy wave hero, bento grid, scroll reveals, FAQ accordion, stat counters. Built with UI/UX Pro Max intelligence.</p>
+        <p class="card-desc">Full production vanilla site. Glowy wave hero, bento grid, logo particles, scroll reveals, FAQ accordion. UI/UX Pro Max intelligence applied.</p>
         <div class="card-tags">
-          <span class="ctag">Glowy Waves</span><span class="ctag">Bento Grid</span><span class="ctag">Brand Colours</span><span class="ctag">UI/UX Pro Max</span>
+          <span class="ctag">Glowy Waves</span><span class="ctag">Bento Grid</span><span class="ctag">Canvas</span><span class="ctag">UI/UX Pro Max</span>
         </div>
         <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
       </div>
     </a>
 
-    <!-- CARD 2 — Dark Universe -->
+    <!-- CARD 3 — Dark Universe -->
     <a href="site1.html" class="site-card s1" id="card1">
       <canvas class="card-canvas" id="cv1"></canvas>
       <canvas class="particle-canvas" id="pcv1"></canvas>
@@ -189,25 +215,25 @@
         <div class="card-browser">
           <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
           <div class="card-browser-content">
-            <div class="cb-line" style="width:70%;height:8px;background:linear-gradient(90deg,rgba(0,212,255,.4),rgba(123,47,247,.3))"></div>
+            <div class="cb-line" style="width:70%;height:8px;background:linear-gradient(90deg,rgba(26,168,245,.5),rgba(81,176,72,.4))"></div>
             <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
             <div class="cb-line" style="width:60%;height:5px"></div>
-            <div class="cb-line" style="width:40%;height:22px;background:linear-gradient(135deg,rgba(0,212,255,.5),rgba(123,47,247,.5));border-radius:11px;margin-top:4px"></div>
+            <div class="cb-line" style="width:40%;height:22px;background:linear-gradient(135deg,rgba(26,168,245,.6),rgba(81,176,72,.5));border-radius:11px;margin-top:4px"></div>
           </div>
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 02</div>
+        <div class="card-num">Site 03</div>
         <h2 class="card-title">Dark Universe</h2>
-        <p class="card-desc">Sci-fi immersive experience. Three.js nebula, neon gradients, glassmorphism cards, and cinematic particle animations.</p>
+        <p class="card-desc">Sci-fi immersive experience. Neon gradients in WPC brand colours, glassmorphism cards, particle animations and cinematic scroll effects.</p>
         <div class="card-tags">
-          <span class="ctag">Dark Theme</span><span class="ctag">Three.js</span><span class="ctag">Neon</span><span class="ctag">Glassmorphism</span>
+          <span class="ctag">Dark Theme</span><span class="ctag">Brand Colours</span><span class="ctag">Neon</span><span class="ctag">Glassmorphism</span>
         </div>
         <span class="card-cta-btn">View Site <span class="arrow">→</span></span>
       </div>
     </a>
 
-    <!-- CARD 3 — Light Particle -->
+    <!-- CARD 4 — Light Particle -->
     <a href="site2.html" class="site-card s2" id="card2">
       <canvas class="card-canvas" id="cv2"></canvas>
       <canvas class="particle-canvas" id="pcv2"></canvas>
@@ -223,7 +249,7 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 03</div>
+        <div class="card-num">Site 04</div>
         <h2 class="card-title">Light Particle</h2>
         <p class="card-desc">Brand-aligned light theme. Logo-colour particles form the WPC mark in real time. Clean, professional, true to wpcreative.com.au.</p>
         <div class="card-tags">
@@ -233,7 +259,7 @@
       </div>
     </a>
 
-    <!-- CARD 4 — Blue Professional -->
+    <!-- CARD 5 — Blue Professional -->
     <a href="site3.html" class="site-card s3" id="card3">
       <canvas class="card-canvas" id="cv3"></canvas>
       <canvas class="particle-canvas" id="pcv3"></canvas>
@@ -249,9 +275,9 @@
         </div>
       </div>
       <div class="card-info">
-        <div class="card-num">Site 04</div>
-        <h2 class="card-title">Blue Professional</h2>
-        <p class="card-desc">Logo veil zooms in on scroll to reveal best projects. Blue primary, cinematic scroll-pinned animation.</p>
+        <div class="card-num">Site 05</div>
+        <h2 class="card-title">Cinematic Reveal</h2>
+        <p class="card-desc">Logo veil zooms in slowly on scroll to reveal best projects. Blue editorial tone, cinematic scroll-pinned animation, GSAP scrub.</p>
         <div class="card-tags">
           <span class="ctag">Blue Tone</span><span class="ctag">Scroll Reveal</span><span class="ctag">Editorial</span><span class="ctag">GSAP Pin</span>
         </div>
@@ -259,34 +285,109 @@
       </div>
     </a>
 
-    <!-- CARD 5 — Next.js + Framer Motion -->
-    <a href="http://localhost:3334" target="_blank" rel="noopener" class="site-card s5" id="card5">
-      <canvas class="card-canvas" id="cv5"></canvas>
-      <canvas class="particle-canvas" id="pcv5"></canvas>
-      <div class="card-preview">
-        <div class="card-browser">
-          <div class="card-browser-bar"><span class="cb-dot" style="background:#ff5f57"></span><span class="cb-dot" style="background:#febc2e"></span><span class="cb-dot" style="background:#28c840"></span></div>
-          <div class="card-browser-content">
-            <div class="cb-line" style="width:68%;height:9px;background:linear-gradient(90deg,rgba(81,176,72,.8),rgba(26,168,245,.5),rgba(247,153,28,.5))"></div>
-            <div class="cb-line" style="width:90%;height:5px;margin-top:4px"></div>
-            <div class="cb-line" style="width:55%;height:5px"></div>
-            <div class="cb-line" style="width:44%;height:22px;background:linear-gradient(90deg,rgba(81,176,72,.9),rgba(26,168,245,.6));border-radius:6px;margin-top:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div class="card-info">
-        <div class="card-num">Site 05 · Next.js</div>
-        <h2 class="card-title">Framer Pro</h2>
-        <p class="card-desc">Built with Next.js 16, Framer Motion & Tailwind. Real 21st.dev-style glowy waves, animated bento grid, spring-physics nav. Run locally on port 3334.</p>
-        <div class="card-tags">
-          <span class="ctag">Next.js</span><span class="ctag">Framer Motion</span><span class="ctag">TypeScript</span><span class="ctag">Tailwind</span>
-        </div>
-        <span class="card-cta-btn">Open App <span class="arrow">→</span></span>
-      </div>
-    </a>
-
   </div>
 </div>
+
+<!-- ── CHANGELOG ── -->
+<section id="changelog" style="padding:60px 5% 40px;background:#06080f;border-top:1px solid rgba(255,255,255,.06)">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:36px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span style="font-family:var(--font-head);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)">Changelog</span>
+    </div>
+
+    <!-- v1.0 -->
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:0 32px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.05)">
+      <div style="padding-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="width:8px;height:8px;background:var(--orange);border-radius:50%;display:inline-block;box-shadow:0 0 8px var(--orange)"></span>
+          <span style="font-family:var(--font-head);font-weight:700;color:#fff;font-size:.9rem">v1.0</span>
+          <span style="font-size:.68rem;background:rgba(247,153,28,.12);color:var(--orange);border:1px solid rgba(247,153,28,.2);border-radius:4px;padding:1px 7px;font-family:var(--font-head)">Latest</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted)">June 2025</div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:600;color:#fff;margin-bottom:10px">Next.js · Framer Motion · 21st.dev · Vercel</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 5 built in Next.js 16 with TypeScript, Tailwind, shadcn/ui</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Installed & integrated real 21st.dev <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;font-size:.8em">GlowyWavesCanvas</code> component via shadcn CLI + API key</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Framer Motion: spring-physics nav, word-by-word blur text reveal, animated bento grid, AnimatePresence FAQ</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Motion One (vanilla Framer Motion) added to all sites 1–4 via ESM CDN — magnetic buttons, hero spring entrances, stagger scroll reveals</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 5 deployed live to Vercel: <a href="https://site5-eight.vercel.app" target="_blank" rel="noopener" style="color:var(--blue)">site5-eight.vercel.app</a></li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>Site 3 scroll animation slowed — veil zoom 10× → 4×, reveal distance 120vh → 280vh</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>All purple/cyan tones replaced with WPC brand colours across Site 1 & gallery</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>Gallery expanded to 5-column grid, Site 5 promoted to first position</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- v0.3 -->
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:0 32px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.05)">
+      <div style="padding-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="width:8px;height:8px;background:var(--blue);border-radius:50%;display:inline-block"></span>
+          <span style="font-family:var(--font-head);font-weight:700;color:#fff;font-size:.9rem">v0.3</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted)">June 2025</div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:600;color:#fff;margin-bottom:10px">Marketech Pro (Site 4) · Glowy Waves · Logo Particles</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 4 built as full production vanilla site — 14 sections end-to-end</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Glowy wave hero: 5-layer canvas sine animation with mouse proximity distortion, WPC brand colours in logo order</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Logo mark particles (slash-orange, rect-green, slash-yellow, circle-blue) bouncing perpetually in hero</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Bento Grid layout, stat counters, FAQ accordion, services, pricing, testimonials, team</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Real WP Creative logo from wpcreative.com.au in nav and footer</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>Mockup updated: lighter dark theme using only WPC brand colours</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>All emojis replaced with SVG icons; cursor:pointer + hover transitions on all cards</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- v0.2 -->
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:0 32px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.05)">
+      <div style="padding-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block"></span>
+          <span style="font-family:var(--font-head);font-weight:700;color:#fff;font-size:.9rem">v0.2</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted)">June 2025</div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:600;color:#fff;margin-bottom:10px">UI/UX Pro Max · 3-Site Gallery · Design System</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>UI/UX Pro Max skill activated — Python 3.12 installed, design system query run for WPC brand context</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 1 (Dark Universe): Three.js nebula, neon gradients, glassmorphism, GSAP scroll reveals</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 2 (Light Particle): brand-aligned light theme, WPC logo-colour particle canvas</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Site 3 (Cinematic Reveal): GSAP ScrollTrigger pin, logo veil zoom-out, project grid reveal</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--green);flex-shrink:0">+</span>Index gallery page with animated card grid, canvas backgrounds, custom cursor</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>Brand colour system established: Orange #F7991C · Green #51B048 · Yellow #FDDB00 · Blue #1AA8F5</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.55)"><span style="color:var(--orange);flex-shrink:0">~</span>Space Grotesk + Plus Jakarta Sans font pairing applied across all sites</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- v0.1 -->
+    <div style="display:grid;grid-template-columns:160px 1fr;gap:0 32px">
+      <div style="padding-top:2px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="width:8px;height:8px;background:rgba(255,255,255,.2);border-radius:50%;display:inline-block"></span>
+          <span style="font-family:var(--font-head);font-weight:700;color:rgba(255,255,255,.4);font-size:.9rem">v0.1</span>
+        </div>
+        <div style="font-size:.72rem;color:var(--muted)">June 2025</div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:10px">Initial Concept · Mockup · Brand Exploration</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.3)"><span style="color:rgba(81,176,72,.5);flex-shrink:0">+</span>First Claude Code session — project scaffolded, dark theme concept built</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.3)"><span style="color:rgba(81,176,72,.5);flex-shrink:0">+</span>Mockup.html: dark-but-lighter theme, WPC brand colour exploration</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.3)"><span style="color:rgba(81,176,72,.5);flex-shrink:0">+</span>Concept validated — three distinct design directions identified for site variations</li>
+          <li style="display:flex;gap:10px;font-size:.82rem;color:rgba(255,255,255,.3)"><span style="color:rgba(247,153,28,.5);flex-shrink:0">~</span>Dark navy base (#0E1C2A) and surface system defined</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer class="gallery-footer">
   <img src="https://wpcreative.com.au/wp-content/uploads/2022/08/WPCreative_Logo_RGB.svg" alt="WP Creative" loading="lazy" style="background:#09102e;padding:5px 9px;border-radius:6px" />
@@ -360,9 +461,9 @@ function initCardCanvas(id, bgColor, dotColors, size) {
   draw();
 }
 
-// Site 1 — dark, cyan/purple neon dots
+// Site 1 — dark, WPC brand dots
 initCardCanvas('cv1', '#08090e',
-  ['rgba(0,212,255,1)','rgba(123,47,247,1)','rgba(255,45,120,1)','rgba(247,153,28,1)','rgba(255,255,255,1)'], 2);
+  ['rgba(26,168,245,1)','rgba(81,176,72,1)','rgba(253,219,0,1)','rgba(247,153,28,1)','rgba(255,255,255,1)'], 2);
 
 // Site 2 — light, logo color dots
 initCardCanvas('cv2', '#f4f7fb',
@@ -430,7 +531,7 @@ function initParticleCanvas(pcvId, cardId, colors) {
   });
 }
 
-initParticleCanvas('pcv1','card1',['#00d4ff','#7b2ff7','#ff2d78','#F7991C']);
+initParticleCanvas('pcv1','card1',['#1AA8F5','#51B048','#FDDB00','#F7991C']);
 initParticleCanvas('pcv2','card2',['#F7991C','#51B048','#FDDB00','#1AA8F5']);
 initParticleCanvas('pcv3','card3',['#1AA8F5','#4DC4FF','#F7991C','#ffffff']);
 

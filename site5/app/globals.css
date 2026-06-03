@@ -14,8 +14,23 @@
 }
 
 :root {
+  /* Base */
   --background: #0E1C2A;
   --foreground: #E8EDF3;
+  --muted: #142233;
+  --muted-foreground: #7A8FA6;
+  --border: rgba(255,255,255,0.08);
+  --ring: #F7991C;
+
+  /* WPC brand → shadcn wave variables */
+  --primary: #F7991C;           /* orange  → wave 1 */
+  --primary-foreground: #0E1C2A;
+  --accent: #51B048;            /* green   → wave 2 */
+  --accent-foreground: #ffffff;
+  --secondary: #1AA8F5;         /* blue    → wave 3 */
+  --secondary-foreground: #ffffff;
+
+  /* WPC custom */
   --brand-orange: #F7991C;
   --brand-green: #51B048;
   --brand-yellow: #FDDB00;
@@ -23,7 +38,6 @@
   --bg: #0E1C2A;
   --bg2: #142233;
   --bg3: #1A2B3D;
-  --border: rgba(255,255,255,0.08);
   --text-muted: #7A8FA6;
 }
 
